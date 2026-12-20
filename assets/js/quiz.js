@@ -73,6 +73,39 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  /* 원문 제시문(보기 박스: 가·나·다·라 순서 / ㄱ·ㄴ·ㄷ 보기 / 대화 / 지문) */
+  function boxHtml(q) {
+    var b = q.box;
+    if (!b) return "";
+    if (b.kind === "bullets") {
+      return '<div class="quiz-box quiz-box--bullets" aria-label="제시문">' + (b.items || []).map(function (t) {
+        return '<p class="quiz-box__item">' + esc(t) + '</p>';
+      }).join("") + '</div>';
+    }
+    if (b.kind === "steps") {
+      return '<div class="quiz-box quiz-box--steps" aria-label="제시문">' + (b.items || []).map(function (t) {
+        return '<p class="quiz-box__line">' + esc(t) + '</p>';
+      }).join("") + '</div>';
+    }
+    if (b.kind === "dialogue") {
+      return '<div class="quiz-box quiz-box--dialogue" aria-label="제시문">' + (b.lines || []).map(function (t) {
+        return '<p class="quiz-box__line">' + esc(t) + '</p>';
+      }).join("") + '</div>';
+    }
+    if (b.kind === "passage") {
+      return '<div class="quiz-box quiz-box--passage" aria-label="제시문"><p>' + esc(b.text || "") + '</p></div>';
+    }
+    return "";
+  }
+
+  /* 원문 그림(세탁표시·복지용구·응급처치 자세 등) */
+  function figureHtml(q) {
+    if (!q.figures || !q.figures.length) return "";
+    return q.figures.map(function (f) {
+      return '<figure class="quiz-figure"><img src="' + esc(guideRoot + f) + '" alt="문제 그림"></figure>';
+    }).join("");
+  }
+
   function registry() {
     var reg = QuizStore.loadAll();
     var totalEls = document.querySelectorAll("[data-quiz-best]");
@@ -152,6 +185,7 @@
           '<span class="quiz-tag quiz-tag--diff">' + esc(q.source_detail || "") + '</span>' +
         '</div>' +
         '<p class="quiz-q" id="q-text">' + esc(q.question) + '</p>' +
+        boxHtml(q) + figureHtml(q) +
         '<ol class="quiz-options" id="q-options" role="group" aria-labelledby="q-text">' +
           q.options.map(function (opt, i) {
             var cls = "quiz-opt";
@@ -281,6 +315,7 @@
       var guideHref = guideRoot + section.guide_url + "#" + anchor;
       return '<li class="' + (ok ? "is-right" : "is-wrong") + '">' +
         '<q>' + esc(q.question) + '</q>' +
+        boxHtml(q) + figureHtml(q) +
         '<div class="rv-ans">정답 <b>' + q.answer + '. ' + esc(correctText) + '</b>' + (ok ? '' : ' · 내 답 ' + esc(myText)) + '</div>' +
         '<div class="rv-ans">' + esc(q.explanation || "") + '</div>' +
         (ok ? '' : '<a class="rv-link" href="' + guideHref + '">틀린 개념 다시 보기 → ' + esc(section.title) + '</a>') +
