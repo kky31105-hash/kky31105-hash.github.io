@@ -1388,7 +1388,7 @@ body { background: #fff; }
 /* ---------- 컬러 아이콘 퀵메뉴 (이마트 중간 아이콘 메뉴 스타일) ---------- */
 .quick-section { padding: 10px 0 2px; }
 .quick-menu {
-  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px;
 }
 .qm-item {
   display: flex; flex-direction: column; align-items: center; gap: 7px;
@@ -1611,7 +1611,7 @@ body { background: #fff; }
 
 /* ---------- 상큼 리디자인 반응형 ---------- */
 @media (max-width: 1000px) {
-  .quick-menu { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quick-menu { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .bento--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rec-rail {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -1652,4 +1652,34 @@ body { background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel__track { transition: none !important; }
+}
+
+
+/* ---------- 실전 모의고사 홈 카드(빨강 계열) ---------- */
+.mock-entry-section { padding-top: 14px; }
+.mock-entry {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #FFF6F5 0%, #FDE8E6 100%);
+  border: 1px solid #F3B6B2; border-radius: 22px; padding: 20px 24px;
+  color: #4A1515; text-decoration: none; box-shadow: 0 6px 20px rgba(224, 51, 47, .10);
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.mock-entry:hover { text-decoration: none; transform: translateY(-2px); border-color: #E0332F; box-shadow: 0 10px 26px rgba(224, 51, 47, .16); }
+.mock-entry__badge {
+  flex: none; background: #E0332F; color: #fff; font-weight: 800; font-size: 13px;
+  border-radius: 999px; padding: 6px 13px; letter-spacing: -.02em;
+}
+.mock-entry__body { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mock-entry__body strong { font-size: 19px; font-weight: 800; letter-spacing: -.04em; line-height: 1.35; }
+.mock-entry__desc { font-size: 13.5px; color: #7A4A47; line-height: 1.55; }
+.mock-entry__cta {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  background: #E0332F; color: #fff; font-weight: 800; font-size: 14px;
+  border-radius: 12px; padding: 10px 16px; white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .mock-entry { padding: 16px; gap: 10px; border-radius: 18px; }
+  .mock-entry__body { flex-basis: 100%; order: 3; }
+  .mock-entry__cta { margin-left: auto; }
+  .mock-entry__body strong { font-size: 17px; }
 }

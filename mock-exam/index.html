@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="2026 개정 표준교재 범위 자체 출제 요양보호사 실전 모의고사. 80문항(필기 35·실기 45), 80분 타이머, 과목별 60% 합격 판정, 오답 노트.">
+<meta name="theme-color" content="#5B1A1A">
+<title>요양보호사 실전 모의고사 | 용쌤</title>
+<style>
+:root{
+  --navy:#294063; --navy2:#1F3352; --blue:#074D88; --blue2:#0070C9; --sky:#61B6FA;
+  --teal:#4DD0E1; --footer:#DCE3EE; --line:#d6dbe4; --text:#111; --muted:#5b6573;
+  --pink:#E23E78; --green:#1B6F43; --red:#B02A2A;
+  --fs:1;
+  --base:20px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{background:#fff;color:var(--text);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;}
+button{font-family:inherit;}
+button, [data-act]{-webkit-tap-highlight-color:transparent;}
+button:focus-visible, input:focus-visible{outline:3px solid #2f8cff;outline-offset:2px;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+#app{min-height:100vh;min-height:100dvh;}
+.only-narrow{display:none;}
+
+/* ============ TOP BAR ============ */
+.topbar{background:var(--navy);color:#fff;flex:none;position:relative;z-index:20;padding-top:env(safe-area-inset-top);}
+.tb-wide{display:flex;align-items:center;gap:14px;height:72px;padding:0 16px 0 14px;}
+.tb-left{display:flex;align-items:center;gap:12px;flex:none;min-width:215px;}
+.seat{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center;flex:none;line-height:1;letter-spacing:0;}
+.who{font-size:13px;line-height:1.4;white-space:nowrap;}
+.who b{font-weight:600;}
+.tb-title{flex:1;text-align:center;font-size:23px;font-weight:800;letter-spacing:-.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-right{display:flex;align-items:center;gap:12px;flex:none;}
+.tb-right-spacer{width:215px;}
+.tb-sep{width:1px;height:42px;background:rgba(255,255,255,.28);flex:none;}
+.fg-group{display:flex;align-items:center;gap:8px;}
+.ctrl-label{font-size:12px;line-height:1.2;text-align:center;font-weight:500;}
+.fg-btns{display:flex;gap:5px;align-items:flex-start;}
+.fg-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.fg-btn{width:42px;height:42px;border-radius:5px;border:0;background:#fff;color:#0b1b2b;font-weight:700;display:grid;place-items:center;cursor:pointer;padding:0;}
+.fg-btn .ga{line-height:1;font-weight:700;}
+.fg-btn[data-font="80"] .ga{font-size:15px;}
+.fg-btn[data-font="100"] .ga{font-size:18px;}
+.fg-btn[data-font="125"] .ga{font-size:22px;}
+.fg-btn.on{background:var(--blue);color:#fff;box-shadow:inset 0 -3px 0 var(--sky);}
+.fg-pct{font-size:9.5px;line-height:1.1;color:#fff;opacity:.92;}
+.ly-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.ly-btn{width:40px;height:42px;border-radius:4px;border:2px solid #fff;background:var(--sky);cursor:pointer;padding:0;position:relative;}
+.ly-btn.on{background:var(--blue);}
+.ly-btn.l2::after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--navy);}
+.ly-btn.l2.on::after{background:#fff;}
+.timer-pill{display:flex;align-items:center;gap:8px;background:var(--navy2);border-radius:24px;padding:5px 16px 5px 6px;min-height:46px;flex:none;}
+.clock-ic{width:30px;height:30px;border-radius:50%;background:#FFC000;display:grid;place-items:center;flex:none;}
+.clock-ic svg{width:19px;height:19px;display:block;}
+.timer-txt{font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.timer-txt .left{color:#FFD54A;}
+.timer-txt b{font-weight:800;}
+.tb-narrow{display:none;}
+.simple-top .tbn-row1{min-height:54px;}
+
+/* ============ EXAM LAYOUT ============ */
+.screen-exam{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff;}
+.workspace{flex:1;min-height:0;display:flex;overflow:hidden;}
+.q-pane{flex:1;min-width:0;min-height:0;overflow-y:auto;padding:22px 28px 64px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.q-pane.one .q-card{max-width:660px;margin:0 auto;}
+.q-pane.two{display:flex;padding:0;}
+.q-pane.two .q-card{flex:1 1 0;min-width:0;padding:22px 18px 64px;}
+.q-pane.two .q-card + .q-card{border-left:1px solid #cfd5df;}
+.q-pane.two .q-inner{max-width:600px;}
+.q-card{font-size:calc(var(--base) * var(--fs));line-height:1.56;color:#000;}
+.q-inner{max-width:100%;margin:0 auto;}
+.q-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.q-title{font-size:1em;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.4;}
+.q-title .subj{font-size:.6em;font-weight:700;color:var(--blue);background:#E8F0FA;border:1px solid #b9cfe8;border-radius:999px;padding:1px 9px;line-height:1.55;white-space:nowrap;}
+.q-inst{margin:.55em 0 .7em;font-size:1em;color:#111;}
+.q-stem{margin:.2em 0 .8em;position:relative;}
+.q-no{font-weight:600;margin-right:.15em;}
+.chk-mark{display:none;width:1.05em;height:1.05em;margin-left:-1.25em;margin-right:.2em;vertical-align:-.12em;color:var(--pink);}
+.chk-mark.show{display:inline-block;}
+.chk-mark svg{width:100%;height:100%;display:block;}
+.check-toggle{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #c9d0da;background:#EDF1F6;color:#222;border-radius:5px;min-height:44px;padding:2px 9px;font-size:.66em;font-weight:700;cursor:pointer;line-height:1.1;}
+.check-toggle svg{width:1.25em;height:1.25em;}
+.check-toggle.on{background:#fff;border-color:var(--pink);color:#B0174E;}
+.check-toggle.on svg{color:var(--pink);}
+.q-box{border:1px solid #8d99a8;background:#fff;padding:.7em .95em;margin:.65em 0 .9em;font-size:.95em;line-height:1.55;}
+.q-box.bullets .b-item{position:relative;padding-left:.95em;margin:.15em 0;}
+.q-box.bullets .b-item::before{content:"•";position:absolute;left:.05em;}
+.q-box.steps .b-line{margin:.24em 0;padding-left:1.35em;text-indent:-1.35em;}
+.q-box.dialogue .b-line{margin:.24em 0;}
+.q-box.passage p{margin:0;}
+.q-fig{margin:.8em auto 1em;text-align:center;}
+.q-fig img{display:inline-block;max-width:100%;max-height:min(44vh,400px);width:auto;height:auto;}
+
+.options{display:flex;flex-direction:column;gap:2px;margin-top:.65em;}
+.opt{display:flex;align-items:flex-start;gap:.55em;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:.3em .4em;min-height:44px;color:inherit;font:inherit;cursor:pointer;line-height:1.5;}
+.q-card:not(.review) .opt:hover{background:#F2F6FB;}
+.q-card:not(.review) .opt:active{background:#E2EBF7;}
+.opt[disabled]{cursor:default;opacity:1;}
+.onum{flex:none;width:1.24em;height:1.24em;border-radius:50%;border:1px solid #1b1b1b;display:inline-grid;place-items:center;font-size:.8em;line-height:1;margin-top:.18em;font-weight:500;background:#fff;color:#111;font-variant-numeric:tabular-nums;}
+.opt.selected .onum{background:#111;border-color:#111;color:transparent;}
+.otext{flex:1;min-width:0;}
+.opt-tag{flex:none;font-size:.66em;font-weight:700;padding:2px 8px;border-radius:999px;align-self:center;white-space:nowrap;line-height:1.45;}
+.opt-tag.ok{background:#146C3F;color:#fff;}
+.opt-tag.me{background:#A32626;color:#fff;}
+.opt-tag.both{background:#0d5c9e;color:#fff;}
+.opt.correct{background:#EAF7EF;box-shadow:inset 0 0 0 1.5px #57B783;}
+.opt.wrong{background:#FDEEEE;box-shadow:inset 0 0 0 1.5px #E08585;}
+.opt.correct .onum{border-color:#146C3F;background:#146C3F;color:#fff;}
+.opt.wrong .onum{border-color:#A32626;background:#A32626;color:#fff;}
+
+.match-table{margin-top:.65em;}
+.mt-head{display:grid;grid-template-columns:1.5em 1fr 1.75fr;gap:.55em;padding:0 .4em .35em;font-size:.9em;font-weight:600;text-align:center;color:#222;}
+.mt-row{display:grid;grid-template-columns:1.5em 1fr 1.75fr;gap:.55em;align-items:start;text-align:left;}
+.mt-row .onum{justify-self:start;margin-top:.22em;}
+.mt-cell{min-width:0;}
+.mt-cell .opt-tag{margin-left:.4em;}
+
+/* ============ OMR PANEL ============ */
+.omr-panel{width:296px;flex:none;display:flex;flex-direction:column;background:#fff;border-left:1px solid #cfd5df;font-size:calc(15px * var(--fs));min-height:0;position:relative;}
+.omr-head{flex:none;background:#385786;color:#fff;font-weight:800;font-size:1.5em;letter-spacing:-.5px;text-align:center;padding:11px 8px;position:relative;line-height:1.3;}
+.omr-close{display:none;}
+.omr-list{flex:1;min-height:0;overflow-y:auto;padding:4px 6px 18px 0;position:relative;overscroll-behavior:contain;}
+.omr-row{display:flex;align-items:center;gap:2px;height:30px;position:relative;padding-left:15px;}
+.omr-no{flex:none;width:30px;height:24px;background:#D7E1F1;border:0;color:#2F58B0;font-weight:700;font-size:.95em;cursor:pointer;border-radius:2px;line-height:1;padding:0;font-variant-numeric:tabular-nums;}
+.omr-row.current .omr-no{background:#A9C4EC;box-shadow:inset 0 0 0 1px #2F58B0;}
+.omr-bubs{flex:1;display:flex;justify-content:space-between;padding:0 2px 0 6px;}
+.bub{width:1.5em;height:1.5em;border-radius:50%;border:1px solid #2F58B0;background:#fff;color:#2F58B0;font-weight:600;font-size:.86em;display:grid;place-items:center;cursor:pointer;line-height:1;padding:0;font-variant-numeric:tabular-nums;}
+.bub.sel{background:#D7E1F1;font-weight:800;color:#1F418F;}
+.omr-chk{position:absolute;left:1px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--pink);}
+.omr-chk svg{width:100%;height:100%;display:block;}
+.omr-backdrop{display:none;}
+
+/* ============ BOTTOM BAR ============ */
+.bottombar{flex:none;background:var(--footer);display:flex;align-items:center;gap:10px;padding:8px 14px;padding-bottom:calc(8px + env(safe-area-inset-bottom));min-height:62px;justify-content:space-between;position:relative;z-index:20;}
+.bb-nav{display:flex;align-items:center;gap:10px;flex:1 1 auto;justify-content:center;min-width:0;}
+.bb-white{display:inline-flex;align-items:center;gap:5px;min-height:46px;padding:0 12px;background:#fff;border:1px solid #c5ccd8;border-radius:3px;color:#111;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;line-height:1;}
+.bb-white:disabled{color:#98a1ae;cursor:default;}
+.bb-white svg{width:16px;height:16px;flex:none;}
+.bb-page{font-weight:700;font-size:15px;min-width:48px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.bb-actions{display:flex;align-items:center;gap:8px;flex:none;}
+.bb-end{background:var(--navy);color:#fff;border:0;border-radius:3px;font-weight:700;font-size:15px;min-height:46px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;line-height:1;}
+.bb-end svg{width:18px;height:18px;flex:none;}
+.bb-end:active{background:#1c2f4c;}
+.bb-white:active:not(:disabled){background:#eef2f8;}
+
+/* ============ QUESTION DIALOG ============ */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,16,28,.55);z-index:130;display:flex;align-items:center;justify-content:center;padding:16px;}
+.q-dialog{background:#fff;width:min(1480px,96vw);height:min(88vh,880px);height:min(88dvh,880px);display:flex;flex-direction:column;border-radius:4px;overflow:hidden;box-shadow:0 14px 50px rgba(0,0,0,.4);}
+.qd-head{flex:none;background:#0C598F;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;height:58px;}
+.qd-head h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.3px;}
+.qd-close{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#3f86b8;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1;}
+.qd-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 18px 0;background:#fff;}
+.qd-note{margin:0 0 3px;font-size:13px;color:#222;line-height:1.5;}
+.qd-tabs{display:flex;gap:4px;margin-top:9px;border-bottom:2px solid var(--blue2);flex:none;}
+.qd-tab{flex:1;min-height:44px;background:#fff;border:1px solid #c8d0dc;border-bottom:0;border-radius:6px 6px 0 0;font-weight:700;font-size:15px;color:#333;cursor:pointer;padding:0 6px;white-space:nowrap;}
+.qd-tab.on{background:var(--blue2);color:#fff;border-color:var(--blue2);}
+.qd-grid{flex:1;min-height:0;overflow-y:auto;background:#EEF3F9;margin:0 -18px;padding:14px 18px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:max-content;gap:12px;align-content:start;overscroll-behavior:contain;}
+.qd-card{align-self:start;}
+.qd-empty{grid-column:1/-1;text-align:center;color:#4d5b6b;padding:44px 10px;font-size:15px;}
+.qd-card{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid #cfd6e0;border-radius:4px;padding:10px 11px;text-align:left;cursor:pointer;min-height:64px;font:inherit;color:#111;}
+.qd-card:hover{border-color:#6f9fd0;background:#FBFDFF;}
+.qd-badge{flex:none;width:28px;height:28px;background:#167EFC;color:#fff;font-weight:800;font-size:15px;border-radius:2px;display:grid;place-items:center;line-height:1;}
+.qd-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
+.qd-stem{font-size:13.5px;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.qd-thumb{max-width:120px;max-height:70px;width:auto;height:auto;object-fit:contain;border:0;}
+.qd-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.qd-ans{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E8F0FA;color:#1F418F;}
+.qd-ans.mut{background:#EEF1F5;color:#59677a;}
+.qd-ans.ok{background:#E7F6EC;color:#146C3F;}
+.qd-ans.bad{background:#FDECEC;color:#A32626;}
+.qd-chk{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:#B0174E;}
+.qd-chk svg{width:12px;height:12px;}
+.qd-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+.qd-foot-note{font-size:12px;color:#5b6573;}
+.qd-reset{min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #e0b4b4;background:#fff;color:#A32626;font-weight:700;font-size:13px;cursor:pointer;}
+.qd-btns{display:flex;gap:8px;flex:none;}
+.qd-hub{min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #b9c4d2;background:#fff;color:#1b2836;font-weight:700;font-size:13px;cursor:pointer;}
+
+/* ============ MODAL ============ */
+.modal{width:min(470px,100%);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 18px 52px rgba(0,0,0,.4);}
+.modal-head{background:var(--navy);color:#fff;font-size:18px;font-weight:800;padding:14px 18px;text-align:center;letter-spacing:-.2px;}
+.modal-body{padding:20px 20px 6px;font-size:15px;line-height:1.65;color:#1b2836;}
+.modal-body p{margin:0 0 8px;}
+.modal-body ul{margin:6px 0 0;padding-left:18px;}
+.modal-body li{margin:2px 0;}
+.modal-foot{display:flex;gap:8px;padding:14px 18px;padding-bottom:calc(16px + env(safe-area-inset-bottom));justify-content:flex-end;}
+.modal-foot button{min-height:46px;padding:0 16px;border-radius:6px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid #b9c4d2;background:#fff;color:#1b2836;white-space:nowrap;}
+.modal-foot button.ok{background:var(--blue);border-color:var(--blue);color:#fff;}
+.modal-foot button.danger{background:#A32626;border-color:#A32626;color:#fff;}
+.modal-foot button.single{flex:1;}
+
+/* ============ START SCREEN ============ */
+.screen-start{min-height:100vh;min-height:100dvh;background:#EEF3F9;display:flex;flex-direction:column;}
+.start-wrap{flex:1;padding:26px 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;}
+.start-card{width:min(760px,100%);background:#fff;border:1px solid #cfd8e4;border-radius:6px;box-shadow:0 6px 24px rgba(30,50,80,.08);padding:30px 32px 28px;}
+.start-chip{display:inline-block;background:#E8F0FA;color:var(--blue);border:1px solid #b9cfe8;font-weight:700;font-size:13.5px;border-radius:999px;padding:4px 12px;}
+.start-h1{font-size:29px;font-weight:800;margin:14px 0 6px;letter-spacing:-.7px;color:#12243a;line-height:1.3;}
+.start-sub{margin:0;color:#3d4b5c;font-size:15px;line-height:1.6;}
+.start-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 18px;}
+.start-facts > div{background:#F5F8FC;border:1px solid #dbe4ef;border-radius:6px;padding:12px;}
+.start-facts span{display:block;font-size:12px;color:#4c5a6b;font-weight:600;}
+.start-facts b{display:block;font-size:19px;color:#0b2a4a;font-weight:800;margin:3px 0 1px;letter-spacing:-.3px;}
+.start-facts small{font-size:12px;color:#51606f;}
+.who-form{display:flex;gap:10px;margin:6px 0 18px;flex-wrap:wrap;}
+.who-form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:#33424f;}
+.who-form input{height:46px;border:1px solid #b9c4d2;border-radius:5px;padding:0 12px;font-size:16px;font-weight:600;color:#111;background:#fff;min-width:0;font-family:inherit;}
+.who-form label:first-child input{width:96px;}
+.who-form label:nth-child(2) input{width:156px;}
+.who-form .grow{flex:1;min-width:140px;}
+.who-form .grow input{width:100%;}
+.btn-primary{width:100%;min-height:56px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-size:19px;font-weight:800;letter-spacing:-.3px;cursor:pointer;box-shadow:0 2px 0 #052f56;}
+.btn-primary:hover{background:#0a5a9e;}
+.btn-primary:active{transform:translateY(1px);box-shadow:none;}
+.start-note{margin:12px 0 0;font-size:13px;color:#51606f;line-height:1.6;text-align:center;}
+.start-src{margin:0;font-size:12px;color:#5d6b7a;text-align:center;line-height:1.6;max-width:760px;}
+
+/* ============ RESULT SCREEN ============ */
+.screen-result{min-height:100vh;min-height:100dvh;background:#EEF3F9;display:flex;flex-direction:column;}
+.result-wrap{flex:1;padding:22px 16px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;}
+.res-top{width:min(920px,100%);display:flex;flex-direction:column;gap:14px;}
+.res-banner{border-radius:8px;padding:22px 26px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+.res-banner.pass{background:var(--blue);}
+.res-banner.fail{background:#9E2B25;}
+.res-banner-l{font-size:13px;font-weight:700;opacity:.88;letter-spacing:.5px;}
+.res-banner-v{font-size:46px;font-weight:800;line-height:1.18;letter-spacing:-1px;}
+.res-banner-s{font-size:14px;opacity:.96;line-height:1.5;}
+.res-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.res-card{background:#fff;border:1px solid #cfd8e4;border-radius:8px;padding:18px 20px;}
+.res-card h3{margin:0 0 8px;font-size:15px;color:#33424f;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center;}
+.res-pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;}
+.res-pill.ok{background:#E7F6EC;color:#146C3F;border:1px solid #8fcfa8;}
+.res-pill.no{background:#FDECEC;color:#A32626;border:1px solid #e6a3a3;}
+.res-score{font-size:15px;color:#4a5868;}
+.res-score b{font-size:34px;color:#0b2a4a;font-weight:800;line-height:1;}
+.res-score em{font-style:normal;font-weight:700;color:var(--blue);margin-left:6px;}
+.res-bar{position:relative;height:10px;background:#E3E9F1;border-radius:99px;margin:12px 0 8px;}
+.res-bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:99px;}
+.res-bar .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--pink);}
+.res-card p{margin:0;font-size:13px;color:#4d5b6b;line-height:1.55;}
+.res-total{background:#fff;border:1px solid #cfd8e4;border-radius:8px;padding:16px 20px;}
+.res-total-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.res-total-head span{font-size:14px;font-weight:700;color:#33424f;}
+.res-total-head b{font-size:24px;font-weight:800;color:#0b2a4a;}
+.res-total-head em{font-style:normal;font-size:15px;font-weight:700;color:var(--blue);}
+.res-total ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px 18px;margin:10px 0 0;padding:0;font-size:13.5px;color:#4d5b6b;}
+.res-total li b{color:#12243a;}
+.res-wrong{margin-top:10px;border-top:1px dashed #cfd8e4;padding-top:10px;}
+.res-wrong h4{margin:0 0 6px;font-size:13px;color:#33424f;font-weight:700;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{min-width:46px;min-height:46px;padding:0 10px;border-radius:6px;border:1px solid #d3a3a3;background:#FDEEEE;color:#A32626;font-weight:700;font-size:14px;cursor:pointer;}
+.chip.blank{border-color:#c5ccd8;background:#F1F4F8;color:#45515f;}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-lg{min-height:52px;padding:0 22px;border-radius:6px;font-size:16px;font-weight:800;cursor:pointer;border:1px solid transparent;}
+.btn-lg.primary{background:var(--blue);color:#fff;flex:1 1 200px;}
+.btn-lg.white{background:#fff;border-color:#b9c4d2;color:#12243a;}
+.btn-lg.danger{color:#A32626;border-color:#e0b4b4;background:#fff;}
+.res-note{font-size:12px;color:#5d6b7a;line-height:1.6;text-align:center;margin:0;}
+
+/* ============ REVIEW SCREEN ============ */
+.screen-review{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff;}
+.review-bar{flex:none;background:#EEF3F9;border-bottom:1px solid #cfd8e4;padding:9px 14px;display:flex;align-items:center;justify-content:center;}
+.rev-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.rev-chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #b9c4d2;background:#fff;color:#243447;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.rev-chip.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.review-scroll{flex:1;min-height:0;overflow-y:auto;padding:18px 22px 56px;background:#fff;-webkit-overflow-scrolling:touch;}
+.review-scroll .q-card{max-width:660px;margin:0 auto;padding:0;}
+.review-empty{max-width:520px;margin:40px auto;text-align:center;color:#4d5b6b;font-size:16px;line-height:1.7;background:#F5F8FC;border:1px dashed #b9c6d6;border-radius:10px;padding:28px 20px;}
+
+.rev-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:none;max-width:64%;}
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:.68em;font-weight:700;line-height:1.45;white-space:nowrap;}
+.badge.ok{background:#E7F6EC;color:#146C3F;box-shadow:inset 0 0 0 1px #8fcfa8;}
+.badge.bad{background:#FDECEC;color:#A32626;box-shadow:inset 0 0 0 1px #e6a3a3;}
+.badge.mut{background:#EEF1F5;color:#4a5563;box-shadow:inset 0 0 0 1px #c5ccd8;}
+
+/* ---------- 오답 노트 (wrong-answer note) ---------- */
+.note-toolbar{flex-wrap:wrap;gap:8px 14px;justify-content:center;}
+.note-summary{font-size:14px;font-weight:700;color:#243447;white-space:nowrap;}
+.note-summary b{font-size:20px;font-weight:800;color:#294063;margin:0 1px;}
+.note-summary .ns-sub{font-size:12px;font-weight:600;color:#5b6573;margin-left:6px;}
+.note-print-btn{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #385786;background:#fff;color:#385786;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
+.note-print-btn:active{background:#E8F0FA;}
+.note-scroll{background:#F2F5FA;padding:18px 22px 64px;}
+.note-hint{margin:0 auto 12px;max-width:1180px;font-size:12px;color:#5b6573;line-height:1.5;text-align:center;}
+.note-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:720px;margin:0 auto;}
+.note-card{background:#fff;border:1px solid #cfd8e4;border-top:4px solid #294063;border-radius:10px;padding:14px 16px 15px;box-shadow:0 1px 2px rgba(20,40,70,.06);min-width:0;break-inside:avoid;}
+.note-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-bottom:8px;}
+.note-no{background:#294063;color:#fff;font-weight:800;font-size:13px;padding:3px 9px;border-radius:6px;line-height:1.3;white-space:nowrap;}
+.note-exam{font-size:12px;font-weight:700;color:#385786;white-space:nowrap;}
+.note-sub{font-size:11.5px;font-weight:700;color:#074D88;background:#E8F0FA;border:1px solid #b9cfe8;border-radius:999px;padding:1px 8px;line-height:1.5;white-space:nowrap;}
+.note-sub.prac{color:#1F6B55;background:#EAF4F1;border-color:#a9d3c4;}
+.note-area{margin-left:auto;font-size:11.5px;font-weight:700;color:#385786;background:#F2F6FB;border:1px solid #cfd8e4;border-radius:999px;padding:1px 9px;line-height:1.5;white-space:nowrap;}
+.note-stem{margin:0 0 10px;font-size:15px;line-height:1.55;font-weight:600;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
+.note-fig{margin:0 0 10px;text-align:center;}
+.note-fig img{display:inline-block;max-width:100%;max-height:170px;width:auto;height:auto;border:1px solid #d6dbe4;border-radius:6px;}
+.note-answers{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;}
+.note-choice{display:flex;align-items:flex-start;gap:7px;padding:5px 8px;border-radius:6px;font-size:13.5px;line-height:1.5;}
+.note-choice.bad{background:#FDEEEE;box-shadow:inset 0 0 0 1px #E08585;}
+.note-choice.ok{background:#EAF7EF;box-shadow:inset 0 0 0 1px #57B783;}
+.note-choice.mut{background:#F1F4F8;box-shadow:inset 0 0 0 1px #c5ccd8;}
+.note-choice .nc-label{flex:none;color:#fff;font-weight:800;font-size:11.5px;padding:1px 7px;border-radius:999px;margin-top:2px;white-space:nowrap;line-height:1.5;}
+.note-choice.bad .nc-label{background:#A32626;}
+.note-choice.ok .nc-label{background:#146C3F;}
+.note-choice.mut .nc-label{background:#5b6573;}
+.note-choice .nc-num{flex:none;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:12px;line-height:1;margin-top:1px;background:#fff;font-variant-numeric:tabular-nums;}
+.note-choice.bad .nc-num{color:#A32626;}
+.note-choice.ok .nc-num{color:#146C3F;}
+.note-choice.mut .nc-num{color:#5b6573;}
+.note-choice .nc-text{flex:1;min-width:0;font-weight:600;color:#182434;}
+.note-explain{background:#F5F8FC;border:1px solid #c9d5e5;border-left:4px solid #385786;border-radius:6px;padding:9px 12px 10px;}
+.ne-title{font-size:12px;font-weight:800;color:#385786;letter-spacing:.2px;margin-bottom:3px;display:flex;align-items:center;gap:5px;}
+.ne-title::before{content:"";width:4px;height:4px;border-radius:50%;background:#385786;display:inline-block;}
+.ne-text{margin:0;font-size:14px;line-height:1.58;color:#111;word-break:keep-all;}
+.ne-tip{margin:6px 0 0;padding-top:6px;border-top:1px dashed #c9d5e5;font-size:12.5px;line-height:1.55;color:#33424f;word-break:keep-all;}
+.ne-tip b{color:#294063;font-weight:800;margin-right:4px;}
+.note-card.is-target{outline:3px solid #61B6FA;outline-offset:2px;}
+.note-count-inline{font-size:13px;font-weight:700;color:#385786;padding-left:4px;}
+.note-print-head{display:none;}
+@media (min-width:1024px){
+  .note-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1180px;gap:16px;align-items:start;}
+}
+@media (max-width:1023px){
+  .note-toolbar{gap:6px 10px;padding:8px 10px;}
+  .note-summary{font-size:13px;width:100%;text-align:center;}
+  .note-summary b{font-size:18px;}
+  .note-print-btn{min-height:40px;padding:0 11px;font-size:12.5px;}
+  .note-scroll{padding:10px 10px 48px;}
+  .note-card{padding:11px 11px 12px;}
+  .note-stem{font-size:14px;}
+  .note-exam{font-size:11.5px;}
+  .note-explain{padding:8px 10px 9px;}
+  .ne-text{font-size:13px;line-height:1.55;}
+  .ne-tip{font-size:12px;line-height:1.5;}
+}
+@media print{
+  @page{size:A4 portrait;margin:10mm;}
+  html,body{background:#fff !important;}
+  .topbar,.bottombar,.note-print-btn,.rev-chips,.note-hint,.note-summary,.note-toolbar{display:none !important;}
+  .screen-review{height:auto !important;min-height:0 !important;display:block !important;overflow:visible !important;}
+  .review-scroll.note-scroll{overflow:visible !important;height:auto !important;padding:0 !important;background:#fff !important;}
+  .note-print-head{display:flex !important;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid #294063;font-size:13px;color:#294063;}
+  .note-print-head b{font-size:17px;font-weight:800;}
+  .note-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:none !important;gap:9px !important;}
+  .note-card{box-shadow:none !important;break-inside:avoid;page-break-inside:avoid;}
+  html[data-mode="mobile"] #app{max-width:none !important;box-shadow:none !important;}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (min-width:1024px){
+  .only-narrow{display:none !important;}
+  .tb-narrow{display:none !important;}
+  .omr-close{display:none !important;}
+}
+@media (min-width:1500px){ :root{--base:21px;} }
+@media (max-width:1023px){
+  :root{--base:17px;}
+  .only-wide{display:none !important;}
+  .only-narrow{display:inline-flex !important;}
+  .tb-wide{display:none !important;}
+  .tb-narrow{display:block;}
+  .tbn-row1{display:flex;align-items:center;gap:10px;padding:7px 12px 6px;}
+  .seat.sm{width:38px;height:38px;font-size:18px;}
+  .who.sm{font-size:11.5px;flex:1;min-width:0;overflow:hidden;line-height:1.35;}
+  .t-title-mini{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw;}
+  .timer-mini{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--navy2);border-radius:20px;padding:4px 12px 4px 5px;font-size:16px;font-weight:800;color:#FFD54A;font-variant-numeric:tabular-nums;flex:none;}
+  .clock-ic.sm{width:25px;height:25px;}
+  .clock-ic.sm svg{width:16px;height:16px;}
+  .tbn-row2{display:flex;align-items:center;gap:8px;background:#21375a;padding:4px 10px;min-height:52px;}
+  .font-mini{display:flex;gap:6px;}
+  .font-mini button{min-height:44px;padding:0 10px;border-radius:6px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
+  .font-mini button.on{background:#fff;color:var(--navy);border-color:#fff;}
+  .omr-open{margin-left:auto;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .omr-panel{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);z-index:95;transform:translateX(104%);transition:transform .22s ease;border-left:0;box-shadow:-10px 0 30px rgba(0,0,0,.32);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);font-size:16px;}
+  .omr-panel.open{transform:translateX(0);}
+  .omr-head{font-size:22px;padding:13px 46px;}
+  .omr-close{display:grid;place-items:center;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer;line-height:1;}
+  .omr-row{height:52px;padding-left:18px;}
+  .omr-no{width:44px;height:44px;font-size:15px;}
+  .omr-bubs{padding:0 2px 0 2px;}
+  .bub{width:44px;height:44px;font-size:16px;border-width:1.5px;}
+  .omr-chk{width:15px;height:15px;left:1px;}
+  .omr-backdrop{display:block;position:fixed;inset:0;background:rgba(8,16,28,.45);z-index:90;}
+  .q-pane{padding:16px 20px 56px;}
+  .q-pane.two{flex-direction:column;padding:16px 20px 56px;}
+  .q-pane.two .q-card{flex:none;padding:0 0 28px;}
+  .q-pane.two .q-card + .q-card{border-left:0;border-top:1px solid #cfd5df;padding-top:20px;}
+  .q-pane.two .q-inner{max-width:100%;}
+  .bottombar{padding:6px 8px;padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:6px;min-height:58px;}
+  .bb-nav{gap:4px;flex:0 1 auto;justify-content:flex-start;}
+  .bb-white{padding:0 9px;font-size:13.5px;min-height:46px;}
+  .bb-page{font-size:13px;min-width:40px;}
+  .bb-end{padding:0 11px;font-size:13.5px;min-height:46px;}
+  .bb-actions{gap:5px;}
+  .qd-body{padding:10px 12px 0;}
+  .qd-note{font-size:12px;}
+  .qd-grid{margin:0 -12px;padding:10px 12px 16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;}
+  .qd-tab{font-size:13px;min-height:44px;}
+  .qd-foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
+  .review-bar{padding:8px 10px;}
+  .rev-chip{min-height:44px;padding:0 11px;font-size:13px;}
+  .review-scroll{padding:14px 18px 48px;}
+}
+@media (max-width:700px){
+  .q-dialog{width:100vw;height:100dvh;max-height:none;border-radius:0;}
+  .qd-head{height:52px;}
+  .qd-head h2{font-size:20px;}
+  .qd-grid{grid-template-columns:1fr 1fr;}
+  .qd-stem{font-size:12.5px;-webkit-line-clamp:2;}
+  .qd-foot-note{display:none;}
+  .start-facts{grid-template-columns:1fr 1fr;}
+  .start-card{padding:22px 18px;}
+  .start-h1{font-size:23px;}
+  .who-form label:first-child input{width:100px;}
+  .who-form label:nth-child(2){flex:1;min-width:130px;}
+  .who-form label:nth-child(2) input{width:100%;}
+  .res-cards{grid-template-columns:1fr;}
+  .res-banner-v{font-size:38px;}
+  .result-wrap{padding:14px 12px calc(24px + env(safe-area-inset-bottom));}
+  .res-card{padding:16px;}
+  .rev-chip{padding:0 10px;}
+}
+@media (max-width:420px){
+  .bb-white svg{display:none;}
+  .bb-end svg{display:none;}
+  .bb-white{padding:0 8px;}
+  .bb-end{padding:0 10px;}
+  .qd-grid{grid-template-columns:1fr;}
+  .q-dialog .qd-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:360px){
+  .q-dialog .qd-grid{grid-template-columns:1fr;}
+  .font-mini button{padding:0 7px;font-size:12px;}
+}
+
+/* ============ HUB (회차 선택) ============ */
+.hub{min-height:100vh;min-height:100dvh;background:#EEF3F9;display:flex;flex-direction:column;}
+.hub-head{background:var(--navy);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 22px;}
+.hub-head-in{max-width:980px;margin:0 auto;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+.hub-title{font-size:25px;font-weight:800;margin:0;letter-spacing:-.6px;line-height:1.25;}
+.hub-sub{margin:7px 0 0;font-size:13.5px;color:#C6D5E8;line-height:1.5;}
+.hub-mode{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.14);padding:4px;border-radius:9px;flex:none;}
+.hub-mode button{min-height:38px;padding:0 14px;border:0;border-radius:7px;background:transparent;color:#DCE7F6;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;}
+.hub-mode button.on{background:#fff;color:var(--navy);}
+.hub-body{flex:1;padding:20px 16px calc(34px + env(safe-area-inset-bottom));}
+.hub-wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:15px;}
+.round{background:#fff;border:1px solid #cfd8e4;border-radius:10px;box-shadow:0 4px 16px rgba(30,50,80,.06);overflow:hidden;}
+.round-head{display:flex;align-items:baseline;gap:10px;padding:13px 18px;border-bottom:1px solid #e3e9f2;background:#F7FAFD;}
+.round-head h2{margin:0;font-size:18px;font-weight:800;color:#12243a;letter-spacing:-.3px;}
+.round-head span{font-size:12.5px;color:#5b6573;}
+.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 18px;}
+.var{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;min-height:78px;padding:12px 14px;border:1px solid #c9d5e4;border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:#111;}
+.var:hover:not(:disabled){border-color:#6d9fd4;background:#F8FBFF;}
+.var:active:not(:disabled){background:#EDF4FC;}
+.var:disabled{opacity:.62;cursor:default;background:#F4F6F9;}
+.var b{font-size:16px;color:#132a45;font-weight:800;letter-spacing:-.2px;}
+.var small{font-size:12px;color:#5b6573;}
+.var .st{margin-top:auto;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.4;}
+.st.done{background:#E7F6EC;color:#146C3F;}
+.st.live{background:#FFF1D2;color:#8A5A00;}
+.st.new{background:#E8F0FA;color:#1F418F;}
+.st.na{background:#EDEFF3;color:#6b7684;}
+.hub-note{max-width:980px;margin:2px auto 0;font-size:12.5px;color:#54637a;line-height:1.7;}
+.mode-note{display:none;max-width:980px;margin:8px auto 0;padding:10px 12px;border-radius:8px;background:#FFF6E0;border:1px solid #EBD49B;color:#6b4d00;font-size:12.5px;line-height:1.55;}
+.start-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.btn-ghost{flex:1 1 140px;min-height:48px;border:1px solid #b9c4d2;border-radius:6px;background:#fff;color:#1b2836;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;}
+.btn-ghost:hover{background:#F3F7FC;}
+@media (max-width:600px){
+  .var-grid{grid-template-columns:1fr;}
+  .hub-title{font-size:21px;}
+  .hub-head-in{gap:10px;}
+  .hub-mode{margin-left:0;width:100%;justify-content:space-between;}
+  .hub-mode button{flex:1;}
+}
+
+/* ============ 강제 모드(PC / 모바일) ============ */
+html[data-mode="mobile"] body{background:#E7ECF4;}
+html[data-mode="mobile"] #app{max-width:520px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px rgba(20,40,70,.08), 0 14px 44px rgba(20,40,70,.14);min-height:100vh;min-height:100dvh;}
+html[data-mode="mobile"] .hub #app, html[data-mode="mobile"] .hub{background:#EEF3F9;}
+html[data-mode="mobile"] .hub-head-in, html[data-mode="mobile"] .hub-wrap, html[data-mode="mobile"] .hub-note, html[data-mode="mobile"] .mode-note{max-width:980px;}
+
+@media (min-width:760px){
+html[data-mode="pc"] .note-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:1180px !important;gap:16px !important;align-items:start !important;}
+}
+html[data-mode="mobile"] .note-toolbar{gap:6px 10px !important;padding:8px 10px !important;}
+html[data-mode="mobile"] .note-summary{font-size:13px !important;width:100% !important;text-align:center !important;}
+html[data-mode="mobile"] .note-summary b{font-size:18px !important;}
+html[data-mode="mobile"] .note-print-btn{min-height:40px !important;padding:0 11px !important;font-size:12.5px !important;}
+html[data-mode="mobile"] .note-scroll{padding:10px 10px 48px !important;}
+html[data-mode="mobile"] .note-card{padding:11px 11px 12px !important;}
+html[data-mode="mobile"] .note-stem{font-size:14px !important;}
+html[data-mode="mobile"] .note-exam{font-size:11.5px !important;}
+html[data-mode="mobile"] .note-explain{padding:8px 10px 9px !important;}
+html[data-mode="mobile"] .ne-text{font-size:13px !important;line-height:1.55 !important;}
+html[data-mode="mobile"] .ne-tip{font-size:12px !important;line-height:1.5 !important;}
+@media (min-width:760px){
+html[data-mode="pc"] .only-narrow{display:none !important;}
+html[data-mode="pc"] .tb-narrow{display:none !important;}
+html[data-mode="pc"] .omr-close{display:none !important;}
+}
+@media (min-width:760px){
+html[data-mode="pc"]{--base:21px !important;}
+}
+html[data-mode="mobile"]{--base:17px !important;}
+html[data-mode="mobile"] .only-wide{display:none !important;}
+html[data-mode="mobile"] .only-narrow{display:inline-flex !important;}
+html[data-mode="mobile"] .tb-wide{display:none !important;}
+html[data-mode="mobile"] .tb-narrow{display:block !important;}
+html[data-mode="mobile"] .tbn-row1{display:flex !important;align-items:center !important;gap:10px !important;padding:7px 12px 6px !important;}
+html[data-mode="mobile"] .seat.sm{width:38px !important;height:38px !important;font-size:18px !important;}
+html[data-mode="mobile"] .who.sm{font-size:11.5px !important;flex:1 !important;min-width:0 !important;overflow:hidden !important;line-height:1.35 !important;}
+html[data-mode="mobile"] .t-title-mini{margin-left:auto !important;font-size:13px !important;font-weight:700 !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;max-width:48vw !important;}
+html[data-mode="mobile"] .timer-mini{margin-left:auto !important;display:flex !important;align-items:center !important;gap:6px !important;background:var(--navy2) !important;border-radius:20px !important;padding:4px 12px 4px 5px !important;font-size:16px !important;font-weight:800 !important;color:#FFD54A !important;font-variant-numeric:tabular-nums !important;flex:none !important;}
+html[data-mode="mobile"] .clock-ic.sm{width:25px !important;height:25px !important;}
+html[data-mode="mobile"] .clock-ic.sm svg{width:16px !important;height:16px !important;}
+html[data-mode="mobile"] .tbn-row2{display:flex !important;align-items:center !important;gap:8px !important;background:#21375a !important;padding:4px 10px !important;min-height:52px !important;}
+html[data-mode="mobile"] .font-mini{display:flex !important;gap:6px !important;}
+html[data-mode="mobile"] .font-mini button{min-height:44px !important;padding:0 10px !important;border-radius:6px !important;border:1px solid rgba(255,255,255,.45) !important;background:transparent !important;color:#fff !important;font-weight:700 !important;font-size:13px !important;cursor:pointer !important;white-space:nowrap !important;}
+html[data-mode="mobile"] .font-mini button.on{background:#fff !important;color:var(--navy) !important;border-color:#fff !important;}
+html[data-mode="mobile"] .omr-open{margin-left:auto !important;min-height:44px !important;padding:0 14px !important;border-radius:6px !important;border:1px solid rgba(255,255,255,.55) !important;background:var(--blue) !important;color:#fff !important;font-weight:700 !important;font-size:14px !important;cursor:pointer !important;display:inline-flex !important;align-items:center !important;gap:6px !important;white-space:nowrap !important;}
+html[data-mode="mobile"] .omr-panel{position:fixed !important;top:0 !important;right:0 !important;bottom:0 !important;width:min(90vw,360px) !important;z-index:95 !important;transform:translateX(104%) !important;transition:transform .22s ease !important;border-left:0 !important;box-shadow:-10px 0 30px rgba(0,0,0,.32) !important;padding-top:env(safe-area-inset-top) !important;padding-bottom:env(safe-area-inset-bottom) !important;font-size:16px !important;}
+html[data-mode="mobile"] .omr-panel.open{transform:translateX(0) !important;}
+html[data-mode="mobile"] .omr-head{font-size:22px !important;padding:13px 46px !important;}
+html[data-mode="mobile"] .omr-close{display:grid !important;place-items:center !important;position:absolute !important;right:8px !important;top:50% !important;transform:translateY(-50%) !important;width:44px !important;height:44px !important;border:0 !important;background:transparent !important;color:#fff !important;font-size:22px !important;cursor:pointer !important;line-height:1 !important;}
+html[data-mode="mobile"] .omr-row{height:52px !important;padding-left:18px !important;}
+html[data-mode="mobile"] .omr-no{width:44px !important;height:44px !important;font-size:15px !important;}
+html[data-mode="mobile"] .omr-bubs{padding:0 2px 0 2px !important;}
+html[data-mode="mobile"] .bub{width:44px !important;height:44px !important;font-size:16px !important;border-width:1.5px !important;}
+html[data-mode="mobile"] .omr-chk{width:15px !important;height:15px !important;left:1px !important;}
+html[data-mode="mobile"] .omr-backdrop{display:block !important;position:fixed !important;inset:0 !important;background:rgba(8,16,28,.45) !important;z-index:90 !important;}
+html[data-mode="mobile"] .q-pane{padding:16px 20px 56px !important;}
+html[data-mode="mobile"] .q-pane.two{flex-direction:column !important;padding:16px 20px 56px !important;}
+html[data-mode="mobile"] .q-pane.two .q-card{flex:none !important;padding:0 0 28px !important;}
+html[data-mode="mobile"] .q-pane.two .q-card + .q-card{border-left:0 !important;border-top:1px solid #cfd5df !important;padding-top:20px !important;}
+html[data-mode="mobile"] .q-pane.two .q-inner{max-width:100% !important;}
+html[data-mode="mobile"] .bottombar{padding:6px 8px !important;padding-bottom:calc(6px + env(safe-area-inset-bottom)) !important;gap:6px !important;min-height:58px !important;}
+html[data-mode="mobile"] .bb-nav{gap:4px !important;flex:0 1 auto !important;justify-content:flex-start !important;}
+html[data-mode="mobile"] .bb-white{padding:0 9px !important;font-size:13.5px !important;min-height:46px !important;}
+html[data-mode="mobile"] .bb-page{font-size:13px !important;min-width:40px !important;}
+html[data-mode="mobile"] .bb-end{padding:0 11px !important;font-size:13.5px !important;min-height:46px !important;}
+html[data-mode="mobile"] .bb-actions{gap:5px !important;}
+html[data-mode="mobile"] .qd-body{padding:10px 12px 0 !important;}
+html[data-mode="mobile"] .qd-note{font-size:12px !important;}
+html[data-mode="mobile"] .qd-grid{margin:0 -12px !important;padding:10px 12px 16px !important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr)) !important;gap:8px !important;}
+html[data-mode="mobile"] .qd-tab{font-size:13px !important;min-height:44px !important;}
+html[data-mode="mobile"] .qd-foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom)) !important;}
+html[data-mode="mobile"] .review-bar{padding:8px 10px !important;}
+html[data-mode="mobile"] .rev-chip{min-height:44px !important;padding:0 11px !important;font-size:13px !important;}
+html[data-mode="mobile"] .review-scroll{padding:14px 18px 48px !important;}
+html[data-mode="mobile"] .q-dialog{width:100vw !important;height:100dvh !important;max-height:none !important;border-radius:0 !important;}
+html[data-mode="mobile"] .qd-head{height:52px !important;}
+html[data-mode="mobile"] .qd-head h2{font-size:20px !important;}
+html[data-mode="mobile"] .qd-grid{grid-template-columns:1fr 1fr !important;}
+html[data-mode="mobile"] .qd-stem{font-size:12.5px !important;-webkit-line-clamp:2 !important;}
+html[data-mode="mobile"] .qd-foot-note{display:none !important;}
+html[data-mode="mobile"] .start-facts{grid-template-columns:1fr 1fr !important;}
+html[data-mode="mobile"] .start-card{padding:22px 18px !important;}
+html[data-mode="mobile"] .start-h1{font-size:23px !important;}
+html[data-mode="mobile"] .who-form label:first-child input{width:100px !important;}
+html[data-mode="mobile"] .who-form label:nth-child(2){flex:1 !important;min-width:130px !important;}
+html[data-mode="mobile"] .who-form label:nth-child(2) input{width:100% !important;}
+html[data-mode="mobile"] .res-cards{grid-template-columns:1fr !important;}
+html[data-mode="mobile"] .res-banner-v{font-size:38px !important;}
+html[data-mode="mobile"] .result-wrap{padding:14px 12px calc(24px + env(safe-area-inset-bottom)) !important;}
+html[data-mode="mobile"] .res-card{padding:16px !important;}
+html[data-mode="mobile"] .rev-chip{padding:0 10px !important;}
+html[data-mode="mobile"] .bb-white svg{display:none !important;}
+html[data-mode="mobile"] .bb-end svg{display:none !important;}
+html[data-mode="mobile"] .bb-white{padding:0 8px !important;}
+html[data-mode="mobile"] .bb-end{padding:0 10px !important;}
+html[data-mode="mobile"] .qd-grid{grid-template-columns:1fr !important;}
+html[data-mode="mobile"] .q-dialog .qd-grid{grid-template-columns:1fr 1fr !important;}
+html[data-mode="mobile"] .q-dialog .qd-grid{grid-template-columns:1fr !important;}
+html[data-mode="mobile"] .font-mini button{padding:0 7px !important;font-size:12px !important;}
+/* ================= 실전 모의고사 테마 (빨강 계열) ================= */
+:root{
+  --navy:#5B1A1A; --navy2:#3E0F0F; --blue:#B3261E; --blue2:#E0332F; --sky:#FF8A80;
+  --teal:#E0332F; --footer:#F7E4E2; --pink:#E0332F;
+}
+body{background:#fff;}
+.hub{background:#FBEFEE;}
+.hub-head{background:linear-gradient(135deg,#5B1A1A 0%,#7A1F1F 100%);}
+.hub-sub{color:#F3D2CF;}
+.hub-mode{background:rgba(255,255,255,.14);}
+.hub-mode button{color:#FBE3E1;}
+.round{border-color:#EFCFCC;box-shadow:0 4px 16px rgba(90,25,25,.08);}
+.round-head{background:#FDF6F5;border-bottom-color:#F3DAD7;}
+.round-head h2{color:#4A1515;}
+.round-head span{color:#8A5B58;}
+.var{border-color:#EFCFCC;}
+.var:hover:not(:disabled){border-color:#E0332F;background:#FFF7F6;}
+.var:active:not(:disabled){background:#FDECEA;}
+.var b{color:#4A1515;}
+.st.new{background:#FDE8E6;color:#9A1C16;}
+.st.done{background:#E7F6EC;color:#146C3F;}
+.hub-note{color:#6B4644;}
+.hub-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:4px;font-size:13px;font-weight:700;}
+.hub-links a{color:#B3261E;text-decoration:underline;text-underline-offset:2px;}
+.start-chip{background:#FDE8E6;color:#B3261E;border-color:#F3B6B2;}
+.start-h1{color:#4A1515;}
+.start-facts > div{background:#FFF7F6;border-color:#F4D7D4;}
+.start-facts b{color:#4A1515;}
+.btn-primary{background:#C22A24;box-shadow:0 2px 0 #7A1511;}
+.btn-primary:hover{background:#D5372F;}
+.screen-start,.screen-result{background:#FBEFEE;}
+.q-title .subj{color:#B3261E;background:#FDE8E6;border-color:#F3B6B2;}
+.btn-lg.primary{background:#C22A24;}
+.review-bar{background:#FBEFEE;border-bottom-color:#F0D2CF;}
+.rev-chip.on{background:#C22A24;border-color:#C22A24;}
+.note-card{border-top-color:#B3261E;}
+.note-no{background:#B3261E;}
+.note-exam{color:#9A3030;}
+.note-sub{color:#B3261E;background:#FDE8E6;border-color:#F3B6B2;}
+.note-sub.prac{color:#1F6B55;background:#EAF4F1;border-color:#a9d3c4;}
+.note-area{color:#9A3030;background:#FDF3F2;border-color:#F0D2CF;}
+.res-bar .fill{background:#E0332F;}
+.res-total-head em{color:#B3261E;}
+.res-banner.pass{background:var(--blue);}
+.note-print-btn{border-color:#9A3030;color:#9A3030;}
+.review-empty{background:#FFF7F6;border-color:#EBC3BF;}
+.hub-badge-exam{display:inline-block;background:#FFE1DE;color:#9A1C16;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:middle;}
+.omr-head{background:#7A1F1F;}
+.omr-no{background:#F7E4E2;color:#9A1C16;}
+.omr-row.current .omr-no{background:#F0B9B5;box-shadow:inset 0 0 0 1px #B3261E;}
+.bub{border-color:#B3261E;color:#B3261E;}
+.bub.sel{background:#FDE8E6;color:#9A1C16;}
+.bb-end:active{background:#3E0F0F;}
+.bb-white:active:not(:disabled){background:#FBEFEE;}
+.omr-row.current{background:#FFF7F6;}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.MOCK_DATA={"minutesPerQuestion":1,"timeMinutes":80,"writtenTotal":35,"practicalTotal":45,"passWritten":21,"passPractical":27,"upcomingRounds":[2,3,4,5,6,7],"exams":[{"id":"mock_1","round":1,"part":"na","type":"normal","title":"제1회 실전 모의고사","date":"2026 개정 표준교재 범위 · 자체 출제","src":"2026 개정 표준교재 범위, 자체 출제","questions":[{"n":1,"sub":"필기","stem":"결혼한 아들과 며느리가 부모 집에서 차로 10분 거리에 살며 매주 장을 봐 드리고 병원 동행을 돕는다. 가구는 따로 이루고 있지만 이렇게 근거리에서 부모를 돌보는 가족 형태는?","options":["수정확대가족","조손가족","확대가족","핵가족","독거가족"],"answer":1,"exp":"가구를 따로 이루면서도 근거리에 살며 부모를 보살피는 형태는 수정확대가족입니다. 부모와 자녀 가구가 한 집에 함께 사는 것은 확대가족입니다.","area":"노인복지·정책"},{"n":2,"sub":"필기","stem":"고령화 시대에 가족 구조가 달라지면서 노인 돌봄의 양상도 변하고 있다. 이에 관한 설명으로 옳은 것은?","options":["가족 안에서 세대 간 갈등은 거의 사라지고 있다.","가족이 부모를 돌봐야 한다는 부양 인식이 더욱 강해지고 있다.","자녀와 함께 사는 노인이 꾸준히 늘고 있다.","혼자 사는 독거노인의 비율은 줄어들고 있다.","노인 부양에서 국가와 사회가 맡는 역할이 커지고 있다."],"answer":5,"exp":"핵가족화와 고령화로 노인 부양은 가족 중심에서 공적 체계로 옮겨 가고 있습니다. 독거노인은 늘고, 세대 간 갈등과 가족의 부양 부담은 오히려 커지는 추세입니다.","area":"노인복지·정책"},{"n":3,"sub":"필기","stem":"노인장기요양보험제도에 관한 설명으로 옳은 것은?","options":["등급판정은 시·군·구에 설치된 등급판정위원회가 한다.","주·야간보호와 단기보호는 시설급여에 해당한다.","장기요양보험료는 전액 국가가 부담한다.","수급자의 본인부담률은 급여 종류와 관계없이 모두 0%이다.","개인별장기요양이용계획서는 장기요양기관이 발급한다."],"answer":1,"exp":"장기요양인정을 신청한 사람은 시·군·구의 조사와 등급판정위원회의 심의를 거쳐 등급을 받게 됩니다. 주·야간보호·단기보호는 재가급여이고, 보험료는 가입자와 법인이 부담하며, 개인별장기요양이용계획서는 시·군·구가 교부합니다.","area":"장기요양제도"},{"n":4,"sub":"필기","stem":"장기요양인정을 받은 대상자에게 시장·군수·구청장이 교부하며, 급여의 종류와 이용 한도액, 본인부담률, 인정 유효기간 등이 적힌 문서는?","options":["장기요양인정신청서","욕구사정조사표","요양보호사 업무일지","급여비용 청구서","개인별장기요양이용계획서"],"answer":5,"exp":"개인별장기요양이용계획서에는 등급에 따른 급여 종류와 이용 한도액, 본인부담률, 급여 횟수·비용, 인정 유효기간 등이 담깁니다. 장기요양인정서는 등급과 유효기간을 확인하는 문서입니다.","area":"장기요양제도"},{"n":5,"sub":"필기","stem":"요양보호사가 제공하는 요양보호 업무의 목적으로 가장 적절한 것은?","options":["대상자의 질병을 완치시킨다.","대상자 가족의 경제 활동을 대신한다.","대상자에게 직업을 알선해 소득을 보장한다.","시설 입소를 늘려 가족의 부담을 줄인다.","대상자의 남은 신체·정신 기능을 유지·향상시켜 일상생활을 돕는다."],"answer":5,"exp":"요양보호는 대상자가 남은 기능을 최대한 유지·증진하고 스스로 일상생활을 해 나가도록 돕는 것이 목적입니다. 질병 치료나 직업 알선은 요양보호사의 업무 범위가 아닙니다.","area":"요양보호 서비스"},{"n":6,"sub":"필기","stem":"노인장기요양보험 표준서비스 분류 중 '가사 및 일상생활 지원'에 해당하는 것은?","options":["기저귀 갈아 입히기","머리감기 도움","식사 먹이기","세탁과 청소 지원","체위 변경"],"answer":4,"exp":"청소·세탁·취사·외출 동행·일상업무 대행 등은 가사 및 일상생활 지원에 속합니다. 머리감기, 식사 돕기, 기저귀 교환, 체위 변경은 신체활동 지원(개인위생·배설·이동 등)에 해당합니다.","area":"요양보호 서비스"},{"n":7,"sub":"필기","stem":"요양보호사의 역할과 그에 해당하는 활동으로 바르게 연결된 것은?","options":["관찰자 — 대상자의 권익을 보호하고 차별을 막는다.","동기 유발자 — 대상자가 스스로 할 수 있는 일을 찾아 하도록 격려한다.","숙련된 수발자 — 대상자의 상태 변화를 의료인에게 전달한다.","옹호자 — 식사·배설 등 일상생활을 직접 돕는다.","정보 전달자 — 대상자의 표정과 피부 상태 변화를 살핀다."],"answer":2,"exp":"동기 유발자는 대상자가 스스로 할 수 있는 일을 해내도록 격려하는 역할입니다. 관찰자는 상태 변화 파악, 옹호자는 권익 보호, 숙련된 수발자는 직접 돌봄, 정보 전달자는 의료진·가족에게 상태를 전달하는 역할입니다.","area":"요양보호 서비스"},{"n":8,"sub":"필기","stem":"다음 상황에서 나타난 노인학대 유형은 무엇인가?","options":["방임","유기","신체적 학대","자기방임","경제적 학대"],"answer":4,"exp":"스스로 필요한 약을 끊거나 병원 진료를 거부해 건강이 나빠지도록 두는 것은 자기방임입니다. 돌볼 의무가 있는 사람이 방치하면 방임, 보호를 포기하고 떠나면 유기입니다.","area":"직업윤리·인권","box":{"kind":"bullets","items":["혼자 사는 70대 어르신이 처방받은 심장약을 끊고 지낸다.","발이 썩어 가는데도 '괜찮다'며 병원에 가지 않는다."]}},{"n":9,"sub":"필기","stem":"아래 사례에 나타난 노인학대 유형은 무엇인가?","options":["방임","유기","정서적 학대","경제적 착취","자기방임"],"answer":2,"exp":"보호자인 가족이 돌봄 의무를 버리고 연락을 끊어 대상자를 홀로 두는 것은 유기입니다. 돌봄이 필요한데도 방치만 하면 방임에 해당합니다.","area":"직업윤리·인권","box":{"kind":"passage","text":"아들이 치매 어머니를 주·야간보호센터에 데려다 놓고 연락처를 바꾼 뒤 3개월째 찾아오지 않는다."}},{"n":10,"sub":"필기","stem":"노인학대 예방과 신고에 관한 설명으로 옳은 것은?","options":["노인학대 신고는 피해 노인 본인만 할 수 있다.","학대가 확인된 뒤에도 대상자는 가해자와 같은 방에 있게 하는 것이 원칙이다.","요양보호사는 학대 사실을 알게 되면 시·군·구나 수사기관에 신고해야 한다.","장기요양기관 종사자는 노인학대 신고의무자에 해당하지 않는다.","신고하기 전에 반드시 가족의 동의를 먼저 받아야 한다."],"answer":3,"exp":"노인복지법에 따라 요양보호사를 포함한 장기요양기관 종사자는 노인학대 신고의무자입니다. 학대를 알게 되면 지체 없이 신고하고, 피해 노인을 가해자와 분리해 보호해야 합니다.","area":"직업윤리·인권"},{"n":11,"sub":"필기","stem":"요양보호사가 방문요양 중 대상자로부터 성희롱을 당했다. 이때 장기요양기관장이 해야 할 조치로 가장 적절한 것은?","options":["요양보호사에게 참으라고 권하고 같은 대상자에게 계속 배정한다.","요양보호사의 동의 없이 사건을 공개해 다른 이용자에게 알린다.","대상자에 대한 서비스 제공을 중단하고 피해 요양보호사를 보호·지원한다.","요양보호사가 성희롱을 유발했다고 보고 징계한다.","경찰에는 알리지 않고 대상자 가족에게만 비공식적으로 알린다."],"answer":3,"exp":"기관장은 피해 요양보호사의 안전을 확보하고 대상자에 대한 서비스 중단 등 필요한 조치를 취하며 심리·법률 지원을 연계해야 합니다.","area":"직업윤리·인권"},{"n":12,"sub":"필기","stem":"요양보호사가 지켜야 할 직업윤리로 옳은 것은?","options":["업무 중 받은 선물은 서비스 제공 조건과 관계없이 자유롭게 받는다.","대상자의 알 권리를 보장하고 서비스 내용을 미리 설명한다.","대상자에게 불리한 사실은 가족에게만 알리고 대상자는 모르게 한다.","동료 요양보호사의 실수는 그 자리에서 큰 소리로 지적한다.","대상자의 비밀은 가족이 요구하면 동의 없이 알려준다."],"answer":2,"exp":"알 권리 보장과 비밀 보장은 요양보호사의 기본 직업윤리입니다. 금품 수수, 대상자를 건너뛰고 가족에게만 알리는 행동, 동료를 무시하는 태도는 윤리에 어긋납니다.","area":"직업윤리·인권"},{"n":13,"sub":"필기","stem":"요양보호사가 현장에서 지켜야 할 윤리적 태도로 가장 적절한 것은?","options":["대상자가 원하면 기관 규정을 벗어난 서비스도 임의로 제공한다.","경제력이 있는 가족의 의견을 항상 대상자의 의사보다 우선한다.","서비스 기준과 다르게 처리할 때는 동료에게만 말하고 기록은 남기지 않는다.","대상자의 자기결정권을 존중하되 안전을 위해 정해진 절차를 지킨다.","대상자의 사적인 이야기는 서비스 기록지에 모두 적어 남긴다."],"answer":4,"exp":"대상자의 자기결정권을 존중하면서도 기관의 규정과 절차를 따르는 것이 기본 윤리입니다. 개인정보는 업무에 필요한 범위에서만 다룹니다.","area":"요양보호 원칙·윤리"},{"n":14,"sub":"필기","stem":"요양보호사가 출근 후 38.5℃의 열과 기침, 심한 근육통이 생겨 독감이 의심된다. 가장 먼저 해야 할 행동은?","options":["해열제를 먹고 마스크를 쓴 채 계속 업무를 본다.","퇴근한 뒤에 병원에 가기로 하고 손만 씻는다.","대상자에게만 마스크를 씌우고 업무를 이어 간다.","식기만 소독하고 평소처럼 돌봄을 제공한다.","업무를 중단하고 기관에 알린 뒤 진료·검사와 휴식을 취한다."],"answer":5,"exp":"독감은 전염성이 강하므로 기관에 알리고 업무를 중단한 뒤 진료를 받아야 합니다. 발열과 호흡기 증상이 있는 동안에는 대상자에게 옮길 위험이 큽니다.","area":"감염·안전"},{"n":15,"sub":"필기","stem":"노화로 인해 호흡기계에 나타나는 변화로 옳은 것은?","options":["폐포의 수가 늘어난다.","가스 교환 면적이 넓어진다.","기침 반사가 약해지고 가래를 배출하기 어려워진다.","잔기량이 줄어든다.","후두 반사의 민감성이 높아진다."],"answer":3,"exp":"노화로 폐활량과 가스 교환 면적은 줄고 잔기량은 늘며, 기침·후두 반사가 둔해져 가래가 쌓이기 쉽습니다. 흡인과 폐렴 예방을 위해 기도 관리에 신경 써야 합니다.","area":"노화·신체변화"},{"n":16,"sub":"필기","stem":"천식이 있는 대상자의 생활 환경을 관리하는 방법으로 옳은 것은?","options":["집 먼지를 줄이려고 매일 카펫을 털어 준다.","침구류와 커튼은 55℃ 이상의 뜨거운 물로 세탁하고 자주 말린다.","환기를 하지 않고 창문과 방문을 닫아 둔다.","방향제와 분무기로 실내 냄새를 없앤다.","숨이 차지 않도록 하루 종일 침대에만 있게 한다."],"answer":2,"exp":"천식은 집먼지진드기, 반려동물 털, 분무형 자극 물질로 악화되기 쉽습니다. 침구류를 뜨거운 물로 세탁하고 실내 먼지를 줄이며, 의사가 허락한 범위에서 운동을 유지합니다.","area":"질환·증상"},{"n":17,"sub":"필기","stem":"어르신이 '혈압약을 먹으니 기운이 없어서 그만두었다'고 말한다. 요양보호사의 대처로 가장 적절한 것은?","options":["스스로 판단하지 말고 담당 의사와 상의해 약을 조정하도록 안내한다.","혈압이 정상이면 약을 먹지 않아도 된다고 설명한다.","기운이 없는 것은 약 때문이니 중단하도록 권한다.","혈압이 높을 때만 한 알씩 추가로 먹게 한다.","민간요법으로 대체하게 하고 병원에는 말하지 않는다."],"answer":1,"exp":"고혈압약은 증상이 없어도 꾸준히 복용해야 뇌졸중·심장질환 같은 합병증을 막을 수 있습니다. 불편감이 있으면 임의로 중단하거나 조정하지 말고 처방 의사와 상의해야 합니다.","area":"질환·증상"},{"n":18,"sub":"필기","stem":"심부전이 있는 대상자의 상태 악화를 막기 위한 관리 방법으로 옳은 것은?","options":["원인 질환인 고혈압·관상동맥질환을 꾸준히 치료하고 염분과 수분을 조절한다.","몸이 붓지 않도록 물을 많이 마신다.","가슴 두근거림이 있을 때만 처방약을 먹는다.","매일 짠 국물과 젓갈을 많이 먹는다.","피곤해도 계단 오르기와 빠른 걷기를 매일 한다."],"answer":1,"exp":"심부전은 고혈압, 관상동맥질환, 판막질환 등 원인 질환 관리가 기본이고, 염분·수분 조절과 처방약 복용, 무리한 운동 회피가 중요합니다.","area":"질환·증상"},{"n":19,"sub":"필기","stem":"의사가 '하루 수분 섭취를 제한하라'고 지시했을 가능성이 가장 큰 대상자는?","options":["폐렴으로 입원 중인 대상자","전립선비대증이 있는 대상자","심부전으로 다리에 부종이 있는 대상자","빈혈이 있는 대상자","골다공증이 있는 대상자"],"answer":3,"exp":"심부전·신부전 등은 몸에 수분이 쌓여 부종과 호흡곤란을 악화시키므로 의사가 수분 섭취 제한을 지시할 수 있습니다.","area":"질환·증상"},{"n":20,"sub":"필기","stem":"골다공증이 있는 대상자의 낙상·골절 예방을 위한 생활 수칙으로 옳은 것은?","options":["가능한 한 침대에서 지내며 움직이지 않는다.","체중을 더 줄여 뼈에 가는 부담을 없앤다.","담배와 술을 늘려 뼈의 재형성을 돕는다.","칼슘·비타민 D가 풍부한 음식, 적절한 햇빛과 체중부하 운동을 병행하고 미끄럼 방지와 조명을 갖춘다.","어지러우면 벽을 짚지 말고 혼자 걸어 본다."],"answer":4,"exp":"골다공증은 칼슘·비타민 D 섭취, 적절한 체중부하 운동, 낙상 예방(미끄럼 방지·조명·보행 보조)으로 골절 위험을 줄입니다. 침상 안정은 오히려 뼈를 약하게 만듭니다.","area":"질환·증상"},{"n":21,"sub":"필기","stem":"기침이나 재채기만 해도 소변이 새는 복압성 요실금이 있는 대상자에게 도움이 되는 방법은?","options":["하루 종일 소변을 참아 방광을 키운다.","물을 전혀 마시지 않고 버틴다.","적정 체중을 유지하고 골반근육 운동을 꾸준히 한다.","몸을 조이도록 꽉 끼는 속옷과 콜셋을 입는다.","줄넘기와 무거운 역기 들기를 매일 한다."],"answer":3,"exp":"복압성 요실금은 비만과 복압 상승이 원인이므로 체중 관리와 골반근육 강화 운동이 도움이 됩니다. 수분 제한은 탈수와 요로감염 위험이 있어 권하지 않습니다.","area":"질환·증상"},{"n":22,"sub":"필기","stem":"전립선비대증이 있는 남성에게 나타나기 쉬운 증상으로 옳은 것은?","options":["소변 줄기가 가늘고 잔뇨감이 남으며 밤에 여러 번 일어난다.","소변을 참기 쉽고 화장실 가는 횟수가 줄어든다.","소변 줄기가 굵고 시원하게 나온다.","소변에서 단 냄새가 나고 체중이 빠르게 늘어난다.","소변양이 많아지고 갈증이 심해진다."],"answer":1,"exp":"전립선비대증은 요도를 압박해 소변 줄기가 약해지고 시작이 늦어지며 잔뇨감과 야간뇨가 생깁니다.","area":"질환·증상"},{"n":23,"sub":"필기","stem":"노화에 따라 피부와 그 부속기에 나타나는 변화로 옳은 것은?","options":["피지 분비가 늘어 피부가 번들거린다.","색소세포가 늘어 기미와 잡티가 줄어든다.","피부 탄력이 좋아져 상처가 빨리 낫는다.","땀샘과 피지샘의 기능이 활발해진다.","진피의 콜라겐과 탄력섬유가 줄어 주름이 깊어진다."],"answer":5,"exp":"노화로 표피·진피가 얇아지고 콜라겐·탄력섬유와 피지샘·땀샘 기능이 줄어 주름이 깊어지고 건조해지며 상처 회복이 느려집니다.","area":"노화·신체변화"},{"n":24,"sub":"필기","stem":"욕창이 생기기 쉬운 대상자의 조건으로 옳은 것은?","options":["체중이 늘고 근육량이 많은 사람","누워 지내는 시간이 짧고 스스로 체위를 바꾸는 사람","영양 상태가 좋고 단백질을 충분히 섭취하는 사람","뼈 돌출부가 오래 압박을 받고 피부가 축축하며 영양이 부족한 사람","자세 변환 보조기를 규칙적으로 사용하는 사람"],"answer":4,"exp":"욕창은 압박과 전단력이 오래 지속되고 피부가 습하거나 영양·운동이 부족할 때 잘 생깁니다. 규칙적인 체위 변경, 피부 관리, 영양 보충이 예방의 핵심입니다.","area":"질환·증상"},{"n":25,"sub":"필기","stem":"백내장에 대한 설명으로 옳은 것은?","options":["눈 안의 압력이 올라가는 질환이다.","수정체가 빛을 제대로 통과시키지 못할 만큼 혼탁해져 시야가 뿌옇게 보인다.","망막의 시신경 세포가 먼저 손상되는 질환이다.","안구 통증과 구토가 갑자기 나타나 응급수술이 필요하다.","안경만 바꾸면 진행이 멈춘다."],"answer":2,"exp":"백내장은 수정체가 혼탁해져 사물이 뿌옇게 보이는 질환으로, 수술로 혼탁한 수정체를 교체할 수 있습니다. 안압 상승은 녹내장, 갑작스러운 통증·구토는 급성 녹내장과 관련됩니다.","area":"질환·증상"},{"n":26,"sub":"필기","stem":"당뇨병이 있는 대상자의 저혈당 예방과 관리 방법으로 옳은 것은?","options":["식사량이 줄거나 활동량이 늘면 저혈당 증상(식은땀·떨림·어지럼)을 살피고 소량의 당분을 준비한다.","식사를 거른 날은 약을 두 배로 먹는다.","발에 상처가 나면 집에서 뜨거운 물에 담근다.","공복 운동을 길게 하고 식사량은 줄인다.","인슐린 주사약을 입으로 삼킨다."],"answer":1,"exp":"당뇨약이나 인슐린을 쓰는 대상자는 식사량이 줄거나 활동량이 늘면 저혈당에 빠질 수 있으므로 식은땀·떨림·의식 변화를 살피고 당분을 준비해야 합니다. 인슐린은 주사약이며, 발 상처는 즉시 관리하고 보고합니다.","area":"질환·증상"},{"n":27,"sub":"필기","stem":"다음에서 설명하는 질환은 무엇인가?","options":["알츠하이머병","파킨슨병","우울증","섬망","뇌졸중"],"answer":4,"exp":"섬망은 주의력과 인지 기능이 수 시간에서 수일 사이에 급격히 떨어지고 증상이 오르내리며, 원인을 치료하면 대체로 회복됩니다. 치매는 서서히 진행됩니다.","area":"질환·증상","box":{"kind":"bullets","items":["낮에는 또렷하던 78세 어르신이 갑자기 밤에 헛소리를 하고 시간·장소를 헷갈려 한다.","다음 날 다시 또렷해지는 일이 며칠째 반복된다.","증상의 시작이 급격하고 하루 안에도 좋아졌다 나빠졌다 한다."]}},{"n":28,"sub":"필기","stem":"노인에게 영양 불균형이 생기기 쉬운 이유로 옳은 것은?","options":["치아 상태가 좋아지고 씹는 힘이 높아진다.","활동량이 많아져 에너지 필요량이 크게 늘어난다.","미각·후각이 둔해지고 소화·흡수 기능이 떨어지며 식욕이 줄어든다.","사회적 고립이 줄어 혼자 식사하는 노인이 감소한다.","소득이 늘고 식품 접근성이 좋아진다."],"answer":3,"exp":"노화로 미각·후각·소화 기능이 떨어지고 치아 문제, 경제적 어려움, 사회적 고립이 겹쳐 식사량과 영양소 섭취가 불균형해지기 쉽습니다.","area":"식사·영양"},{"n":29,"sub":"필기","stem":"노인 대상자의 운동을 지도할 때 지켜야 할 원칙으로 옳은 것은?","options":["종류와 강도를 하루 만에 최고 수준으로 올린다.","건강 상태와 현재 운동 수준을 평가해 능력에 맞춘 운동을 점진적으로 늘린다.","호흡을 참고 힘을 주는 동작을 반복한다.","운동 전후의 준비·정리 운동을 생략한다.","운동 중 어지럽고 가슴 통증이 있어도 계획대로 끝까지 한다."],"answer":2,"exp":"노인 운동은 대상자의 건강 상태와 운동 수준을 먼저 평가하고, 준비·정리 운동을 포함해 점진적으로 늘려야 합니다. 어지럼·흉통·숨참은 즉시 멈춰야 할 신호입니다.","area":"노화·신체변화"},{"n":30,"sub":"필기","stem":"노화가 수면에 미치는 영향으로 옳은 것은?","options":["깊은 잠(서파수면)이 늘어난다.","잠드는 데 걸리는 시간이 예전보다 짧아진다.","총 수면 시간이 젊은 성인보다 늘어난다.","낮잠이 줄고 밤 수면이 길어진다.","수면 중 깨는 횟수가 늘고 새벽에 일찍 깬다."],"answer":5,"exp":"노화로 깊은 수면이 줄고 수면 중 깨는 횟수와 잠드는 시간이 늘며, 아침 일찍 깨고 낮 졸음이 생기기 쉽습니다.","area":"노화·신체변화"},{"n":31,"sub":"필기","stem":"장기요양기관에서 정기적으로 사례회의를 하는 가장 주된 목적은?","options":["요양보호사의 급여를 결정하기 위해","대상자별 돌봄 문제를 함께 논의하고 서비스의 질을 높이기 위해","기관장의 지시 사항을 일방적으로 전달하기 위해","요양보호사 개인의 사생활을 점검하기 위해","지역 주민의 불만을 모으기 위해"],"answer":2,"exp":"사례회의는 담당 요양보호사와 기관이 대상자의 상태와 문제를 공유하고 더 나은 돌봄 방법을 함께 찾아 서비스의 질을 유지·향상시키는 자리입니다.","area":"기록·업무"},{"n":32,"sub":"필기","stem":"질환과 그에 맞는 영양관리 방법이 바르게 연결된 것은?","options":["고혈압 — 나트륨을 줄이고 신선한 채소·과일로 칼륨을 충분히 섭취한다.","당뇨병 — 단순당 섭취를 늘린다.","대장암 — 훈연·육가공품을 늘린다.","결핵 — 단백질 섭취를 줄인다.","심부전 — 물을 많이 마신다."],"answer":1,"exp":"고혈압은 저염 식이와 칼륨이 풍부한 신선한 채소·과일이 도움이 됩니다. 결핵은 고단백, 당뇨는 단순당 제한, 심부전은 수분·염분 제한이 원칙입니다.","area":"식사·영양"},{"n":33,"sub":"필기","stem":"임종이 임박해 의식이 없는 대상자를 돌볼 때 적절한 방법은?","options":["깨우기 위해 어깨를 세게 흔든다.","불규칙한 호흡이 불안하므로 진정제를 임의로 먹인다.","반응이 없으면 말을 걸지 않는다.","침상머리를 약간 높이고 1~2시간마다 입술과 구강을 촉촉하게 닦아 준다.","기저귀와 시트는 그대로 두어 자극을 줄인다."],"answer":4,"exp":"의식이 없는 임종 대상자도 청각은 남아 있을 수 있어 말을 걸어 주고, 구강이 건조해지므로 1~2시간 간격으로 촉촉하게 관리합니다. 침상머리는 약간 올려 호흡을 편하게 합니다.","area":"의사소통·임종"},{"n":34,"sub":"필기","stem":"임종을 앞둔 대상자가 '여기가 어디지? 지금 몇 시야?' 하며 장소와 시간, 주위 사람을 헷갈려 한다. 요양보호사의 대처로 적절한 것은?","options":["틀린 말을 하는 것이라며 바로잡아 준다.","대상자 앞에서 가족과 큰 소리로 이야기한다.","조용하고 익숙한 물건·사진을 곁에 두고 낮은 목소리로 천천히 현재를 알려 준다.","억지로 일어나게 해 주변을 직접 보여 준다.","혼돈이 심해지도록 방을 어둡게 하고 혼자 둔다."],"answer":3,"exp":"임종 대상자는 시간·장소·사람에 대한 혼돈을 보일 수 있으므로 익숙한 물건과 차분한 말투로 안심시킵니다. 이상행동을 바로잡으려 하기보다 불안을 줄여 주는 것이 중요합니다.","area":"의사소통·임종"},{"n":35,"sub":"필기","stem":"사전연명의료의향서에 대한 설명으로 옳은 것은?","options":["작성은 반드시 가족이 대신 할 수 있다.","한 번 작성하면 본인이 원해도 철회할 수 없다.","연명의료 중단을 적어 두면 통증 완화를 위한 진료도 받을 수 없다.","작성만 하면 등록기관에 등록하지 않아도 효력이 발생한다.","의사소통이 가능한 성인은 언제든지 본인이 작성하고 철회할 수 있다."],"answer":5,"exp":"사전연명의료의향서는 의사소통이 가능한 만 19세 이상 성인이 본인의 의사로 작성·등록하며 언제든 철회할 수 있습니다. 연명의료 중단과 별개로 편안한 임종을 위한 통증 완화 등은 계속 제공됩니다.","area":"의사소통·임종"},{"n":36,"sub":"실기","stem":"옆으로 누워 계신 대상자의 기저귀에서 소변이 등 쪽 옆면 틈으로 샌다. 요양보호사의 대처로 옳은 것은?","options":["기저귀 허리 테이프를 더 세게 조인다.","등과 무릎 사이에 베개를 대어 자세를 지지하고, 흡수패드 방향을 맞추며 체위를 주기적으로 바꾼다.","방수 시트 위에 종이패드를 대고 그대로 둔다.","몸을 받쳐 주던 베개를 치우고 바로 눕힌다.","기저귀 안쪽에 수건을 두껍게 접어 넣는다."],"answer":2,"exp":"옆으로 누우면 기저귀 옆면 틈으로 소변이 새기 쉬우므로 베개로 몸을 안정시키고 흡수패드를 제대로 펴 주며, 주기적으로 체위를 바꿔 압박과 습기를 줄입니다.","area":"배설·기저귀"},{"n":37,"sub":"실기","stem":"치매 어르신이 며칠째 '배가 안 고프다'며 식사 접시를 밀어낸다. 요양보호사의 대처로 가장 적절한 것은?","options":["먹지 않는다고 화를 내며 억지로 떠 먹인다.","부작용·통증·변비·기분 저하 등 거부 원인과 최근 복약·신체 상태를 확인하고 기관에 보고한다.","바로 식사를 치우고 다음 끼니까지 아무것도 주지 않는다.","설득하려고 긴 설명을 이어 간다.","식사 시간을 자꾸 바꿔 언제 밥이 오는지 모르게 한다."],"answer":2,"exp":"치매 대상자의 식사 거부는 약물 부작용, 통증, 변비, 우울, 환경 변화 등 원인이 다양합니다. 억지로 먹이지 말고 원인을 살펴 기관·의료진과 상의합니다.","area":"치매대응"},{"n":38,"sub":"실기","stem":"대장암 수술 후 회복 중인 대상자의 식이 관리로 옳은 것은?","options":["하루 종일 음료수만 마시고 식사는 거른다.","섬유질은 피하고 육가공품 위주로 먹는다.","뜨겁고 매운 자극식만 먹게 한다.","타르·훈연 식품을 매일 먹어 기력을 보충한다.","수분을 충분히 섭취하고 채소·과일·통곡물 등 섬유질과 균형 잡힌 식사를 규칙적으로 한다."],"answer":5,"exp":"대장암 예방과 관리에는 충분한 수분 섭취, 신선한 채소·과일·통곡물의 섬유질, 육가공품·훈연식품·자극적인 음식의 제한이 중요합니다.","area":"식사·영양"},{"n":39,"sub":"실기","stem":"방문요양 중 대상자의 복약 방법을 확인하던 중 약효가 달라지거나 부작용이 생길 수 있는 복용법을 발견하였다. 이에 해당하는 것은?","options":["철분제를 물과 함께 복용한다.","고지혈증약은 물과 함께 삼킨다.","절단선이 있는 알약을 선을 따라 잘라 복용한다.","고혈압약(칼슘채널차단제)을 자몽주스와 함께 매일 복용한다.","와파린을 복용할 때 시금치를 매일 같은 양만 먹는다."],"answer":4,"exp":"자몽주스는 칼슘채널차단제 등 일부 고혈압약의 대사에 영향을 주어 혈압이 과도하게 떨어지는 부작용을 일으킬 수 있습니다. 철분제는 비타민 C와 함께, 고지혈증약은 물과 복용하는 것이 안전합니다.","area":"투약"},{"n":40,"sub":"실기","stem":"대상자와 마주 앉아 이야기할 때 요양보호사의 자세와 태도로 옳은 것은?","options":["팔짱을 끼고 벽을 등지고 선다.","대상자의 눈높이에 맞추어 앉고, 눈을 맞추며 편안한 표정으로 경청한다.","대상자보다 높은 자리에서 내려다본다.","시계를 자주 보며 대화를 빨리 끝내려 한다.","흥미 없는 이야기에서는 휴대전화를 본다."],"answer":2,"exp":"대상자와 눈높이를 맞추고 눈맞춤과 편안한 표정으로 경청하는 것이 신뢰와 존중을 보여 주는 기본 자세입니다. 팔짱, 내려다보기, 시계 보기는 거리를 만드는 태도입니다.","area":"의사소통·응대"},{"n":41,"sub":"실기","stem":"대상자와 효과적으로 의사소통하기 위한 방법으로 옳은 것은?","options":["질문은 한 번에 여러 개를 이어서 묻는다.","대상자가 화가 나면 말을 끊고 자리를 뜬다.","짧고 쉬운 문장으로 천천히 말하고, 대상자의 말을 되받아 확인한다.","요양보호사 전문 용어를 섞어 설명한다.","상대가 이해하지 못하면 목소리만 더 크게 높인다."],"answer":3,"exp":"효과적인 의사소통은 짧고 명확한 문장, 한 번에 한 가지 질문, 천천히 말하기, 되받아 확인하기입니다. 큰 소리나 어려운 용어는 오히려 이해를 방해합니다.","area":"의사소통·응대"},{"n":42,"sub":"실기","stem":"회의 중 동료 요양보호사가 계속 말을 끊고 다른 동료에게 딴짓을 한다. 이때 '나-전달법'으로 표현한 것은?","options":["“당신은 매너가 없네요. 애초에 말을 꺼내지 말지요.”","“왜 내 말을 자꾸 끊어요? 정말 짜증 나요.”","“보고 내용이 안 끝났는데 대화가 끊겨서 당황스럽고 답답해요. 끝까지 들어 주시면 좋겠어요.”","“보고할 때는 끊지 마세요.”","“회의 분위기를 망치지 않았으면 좋겠네요.”"],"answer":3,"exp":"나-전달법은 상대를 비난하기보다 “나는 그 상황에서 어떤 감정을 느끼고 무엇을 원하는지”를 솔직하게 표현합니다. ‘당신은…’으로 시작하는 비난이나 명령은 상대를 방어적으로 만듭니다.","area":"의사소통·응대"},{"n":43,"sub":"실기","stem":"아래 대화에서 요양보호사의 말 가운데 ‘나-전달법’을 활용한 것은?","options":["“어르신이 입맛이 없어서 불편하신가 봐요. 저는 조금이라도 드시고 힘내시길 걱정돼요.”","“못 드시면 어쩌려고 그러세요? 가족들이 알면 서운해하세요.”","“그럼 억지로라도 한 숟가락 더 드셔야 돼요.”","“어제 반만 드셨다면서요. 왜 거짓말하세요?”","“다른 분들은 다 잘 드시는데 어르신만 그러시네요.”"],"answer":1,"exp":"나-전달법은 대상자의 마음을 존중하는 말로 시작해, 요양보호사 자신의 걱정과 바람을 ‘저는 ~해요’로 표현합니다. 식사량을 들춰내거나 다른 사람과 비교·비난하는 말은 신뢰를 해칩니다.","area":"의사소통·응대","box":{"kind":"dialogue","lines":["요양보호사: 선생님, 어제 점심도 반만 드셨더라고요. 오늘은 좋아하시는 된장찌개를 준비했어요.","대상자: 나는 입맛이 없어. 뭘 자꾸 먹으라고 그래.","요양보호사: ( )"]}},{"n":44,"sub":"실기","stem":"입원 중인 대상자가 “이번 주말에도 아들이 바빠서 못 온다더라. 다들 바쁘지 뭐.”라며 한숨을 쉰다. 요양보호사의 공감적 반응으로 가장 적절한 것은?","options":["“아드님이 바쁘시면 못 오는 거 아니에요. 너무 서운해하지 마세요.”","“많이 서운하시겠어요. 아드님이 보고 싶으신 마음이 크신가 봐요.”","“다른 어르신은 매주 오는데 어르신은 그러시네요.”","“그러게요. 요즘 젊은 사람들은 효도도 모르지요.”","“아드님께 전화해서 꼭 오라고 말씀드릴게요.”"],"answer":2,"exp":"공감은 대상자의 감정을 부정하지 않고 그대로 느끼고 있음을 되짚어 주는 반응입니다. 충고·비교·대신 해결해 주겠다는 말보다 ‘서운하시겠어요’처럼 감정을 인정해 주는 말이 먼저입니다.","area":"의사소통·응대"},{"n":45,"sub":"실기","stem":"대상자에게 사물을 직접 만지게 하고, 방향은 요양보호사가 아니라 대상자의 몸을 기준으로 왼쪽·오른쪽을 설명해야 하는 분은?","options":["청각장애가 있는 대상자","언어장애가 있는 대상자","지남력장애가 있는 대상자","시각장애가 있는 대상자","연하장애가 있는 대상자"],"answer":4,"exp":"시각장애 대상자에게는 말로 위치를 구체적으로 설명하고(대상자 몸을 기준으로 한 방향), 사물을 직접 만져 확인하게 하며, 이동할 때는 팔이나 어깨를 잡고 앞서 걷습니다.","area":"의사소통·응대"},{"n":46,"sub":"실기","stem":"아래 대화에서 요양보호사가 어르신께 추천한 여가활동의 갈래는?","options":["자기계발 활동","종교 참여 활동","봉사 활동","사교오락 활동","가족 중심 활동"],"answer":1,"exp":"새로운 기술을 배우고 지식을 쌓으며 성취감을 얻는 활동은 자기계발 활동입니다. 게임·노래·춤은 사교오락, 예배·기도는 종교 참여 활동에 해당합니다.","area":"의사소통·여가","box":{"kind":"dialogue","lines":["대상자: 요즘 할 일이 없어서 하루가 길어요. 뭔가 배워 볼까 싶기도 하고요.","요양보호사: 그럼 프로그램에 나가 보세요. 요리 교실에서 새 레시피도 배우고, 스마트폰 사진 편집도 배울 수 있어요."]}},{"n":47,"sub":"실기","stem":"뇌졸중 후 삼킴이 어려운 대상자에게 식사를 제공할 때 사레(기침·흡인)를 예방하는 방법으로 옳은 것은?","options":["상체를 90도로 세우고 턱을 살짝 당긴 자세로 천천히 한 숟가락씩 먹인다.","국과 음료는 빨대에 한 번에 많이 빨게 한다.","침상에 눕힌 채 고개만 옆으로 돌려 먹인다.","식사 중에는 고개를 뒤로 젖히고 먹게 한다.","먹는 속도를 높여 빨리 끝내게 한다."],"answer":1,"exp":"삼킴 장애가 있는 대상자는 상체를 90도로 세우고 턱을 살짝 당긴 자세로, 한 번에 적은 양을 천천히 먹여야 합니다. 고개를 젖히거나 눕혀 먹이면 기도로 넘어가 흡인 폐렴 위험이 큽니다.","area":"식사·영양"},{"n":48,"sub":"실기","stem":"안약(점안액)을 대상자의 눈에 넣는 방법으로 옳은 것은?","options":["점적기 끝을 각막에 닿게 해서 바로 떨어뜨린다.","고개를 숙이고 위를 보게 한 뒤 눈꺼풀 위에 떨어뜨린다.","눈에 넣은 뒤 눈을 강하게 비벼 준다.","위를 보게 하고 아래 눈꺼풀을 살짝 당겨 결막낭에, 점적기 끝이 눈에 닿지 않게 한 방울 넣는다.","한 번에 여러 방울을 한꺼번에 쏟아 넣는다."],"answer":4,"exp":"점안 시에는 머리를 뒤로 젖혀 위를 보게 하고 아래 눈꺼풀을 당긴 뒤, 점적기 끝이 속눈썹이나 각막에 닿지 않게 결막낭에 한 방울 떨어뜨립니다. 투여 후에는 눈을 감고 잠시 가볍게 눌러 줍니다.","area":"투약"},{"n":49,"sub":"실기","stem":"성인 대상자의 귀에 귀약(점이제)을 투여하는 방법으로 옳은 것은?","options":["옆으로 눕혀 아픈 쪽 귀를 위로 향하게 하고, 약을 외이도 옆 벽을 따라 흘려 넣은 뒤 5분간 그대로 있게 한다.","전자레인지로 약을 데워 따뜻하게 한 뒤 넣는다.","면봉으로 외이도를 깨끗이 닦아 귀지를 제거한 뒤 넣는다.","약을 넣은 직후 머리를 세우고 귀를 아래로 향하게 해 흘려보낸다.","귀약을 눈에 넣는 약과 구분하지 않고 함께 보관한다."],"answer":1,"exp":"귀약은 손으로 체온 정도로 따뜻하게 한 뒤, 대상자를 옆으로 눕혀 아픈 쪽 귀를 위로 향하게 하고 외이도 벽을 따라 흘려 넣습니다. 투여 후 5분 정도 그대로 있게 하며 면봉으로 귓속을 파지 않습니다.","area":"투약"},{"n":50,"sub":"실기","stem":"가정에 보관 중인 약이 상하지 않게 관리하는 방법으로 옳은 것은?","options":["물약과 연고는 햇볕이 드는 창틀에 둔다.","약은 습기와 직사광선을 피해, 처방 용기의 설명대로 서늘하고 건조한 곳에 보관하고 유효기간을 확인한다.","남은 약은 모두 한 통에 섞어 냉장고에 넣는다.","습기를 막으려고 알약 포장에 물을 뿌린다.","사용 기한이 지난 약도 색만 변하지 않으면 먹인다."],"answer":2,"exp":"약은 습기·열·직사광선을 피해 서늘하고 건조한 곳에 두고, 용기의 보관 방법과 유효기간을 지켜야 합니다. 섞어 보관하거나 가열·냉동하면 변질될 수 있습니다.","area":"투약"},{"n":51,"sub":"실기","stem":"대상자의 틀니(의치)를 관리하고 사용하도록 돕는 방법으로 옳은 것은?","options":["뜨거운 물에 삶거나 담가 소독한다.","의치를 뺄 때는 아래쪽부터 먼저 뺀다.","사용하지 않을 때는 마른 그릇에 그대로 둔다.","흐르는 물에서 전용 칫솔과 세정제로 안쪽·씹는 면·바깥쪽을 닦아 헹군 뒤 물을 담은 용기에 보관한다.","변형을 막으려고 냉동실에 보관한다."],"answer":4,"exp":"의치는 흐르는 물에서 미끄러지지 않게 받쳐 들고 전용 칫솔·세정제로 닦아 헹군 뒤, 마르지 않게 물을 담은 전용 용기에 보관합니다. 뜨거운 물이나 냉동은 변형을 일으킵니다.","area":"개인위생"},{"n":52,"sub":"실기","stem":"침상 목욕을 도울 때 팔은 손목에서 어깨 쪽으로, 다리는 발끝에서 허벅지 쪽으로 씻어 올린다. 그 이유로 가장 적절한 것은?","options":["피부 각질을 많이 제거하기 위해","근육을 이완시켜 잠들게 하기 위해","체온을 높여 감기를 예방하기 위해","씻는 시간을 줄이기 위해","혈액순환을 도와 정맥혈이 심장 쪽으로 돌아가게 하기 위해"],"answer":5,"exp":"말초에서 중심(심장) 쪽으로 씻어 올리면 피부 자극이 적고 정맥혈의 환류를 도와 혈액순환에 좋습니다.","area":"개인위생"},{"n":53,"sub":"실기","stem":"왼쪽이 마비된 어르신에게 머리부터 넣는 긴팔 상의를 입히는 단계를 바르게 나열한 것은?","options":["머리 → 왼쪽 팔 → 오른쪽 팔","오른쪽 팔 → 머리 → 왼쪽 팔","왼쪽 팔 → 머리 → 오른쪽 팔","머리 → 오른쪽 팔 → 왼쪽 팔","오른쪽 팔 → 왼쪽 팔 → 머리"],"answer":3,"exp":"편마비 대상자는 마비된 쪽 팔부터 소매에 넣고 머리를 통과시킨 뒤, 건강한 쪽 팔을 마지막에 넣습니다. 벗길 때는 그 반대 순서로 합니다.","area":"이동·체위"},{"n":54,"sub":"실기","stem":"고관절 수술 후 엉덩이를 들어 올리지 못하는 대상자의 바지를 갈아입히는 방법으로 옳은 것은?","options":["등을 바닥에 대고 양 무릎을 꺾어 엉덩이를 높이 든다.","대상자를 옆으로 돌려 한쪽 다리씩 벗기고, 수술·마비가 있는 쪽부터 조심히 신긴다.","침대 끝으로 끌어내려 앉힌 후 바지를 한꺼번에 내린다.","한 손으로 엉덩이를 들어 올리고 재빨리 입힌다.","바지를 발목까지 한꺼번에 벗겨 당긴다."],"answer":2,"exp":"엉덩이를 들 수 없는 대상자는 옆으로 돌리며 한쪽 다리씩 벗기고 입혀야 합니다. 수술·마비가 있는 쪽은 보호하며 신기고, 기관의 체위 변환 지침을 따릅니다.","area":"이동·체위"},{"n":55,"sub":"실기","stem":"오른쪽 편마비 대상자를 침대에서 일으켜 앉히는 순서로 옳은 것은?","options":["가 → 다 → 라 → 마 → 나","가 → 나 → 다 → 라 → 마","가 → 다 → 마 → 라 → 나","가 → 라 → 다 → 마 → 나","가 → 마 → 다 → 나 → 라"],"answer":1,"exp":"요양보호사는 대상자의 건강한(왼쪽) 쪽에 서서 마비된 손을 가슴에 올리고, 양 무릎을 세운 뒤 건강한 쪽으로 돌려 눕히고, 어깨와 골반을 지지해 앉힙니다.","area":"이동·체위","box":{"kind":"steps","items":["가. 대상자의 건강한(왼쪽) 쪽에 선다.","나. 어깨와 골반을 지지하며 앉힌다.","다. 마비된 손을 가슴 위에 올려놓는다.","라. 양쪽 무릎을 굽혀 세운다.","마. 대상자를 건강한 쪽으로 돌려 옆으로 눕힌다."]}},{"n":56,"sub":"실기","stem":"접이식 휠체어를 사용한 뒤 접는 순서로 옳은 것은?","options":["나 → 가 → 다 → 라","나 → 라 → 다 → 가","가 → 나 → 다 → 라","나 → 다 → 가 → 라","다 → 나 → 라 → 가"],"answer":4,"exp":"휠체어를 접을 때는 먼저 브레이크를 잠그고 발받침대를 올린 뒤, 좌석 가운데를 들어 올리고 양쪽 팔걸이를 모아 폭을 좁힙니다.","area":"이동·체위","box":{"kind":"steps","items":["가. 좌석 시트 가운데를 위로 당긴다.","나. 브레이크(잠금장치)를 잠근다.","다. 발받침대를 접어 올린다.","라. 양쪽 팔걸이를 안쪽으로 모은다."]}},{"n":57,"sub":"실기","stem":"뇌졸중으로 오른쪽이 마비된 어르신을 휠체어에서 바닥으로 옮겨 앉히는 순서로 알맞은 것은?","options":["라 → 가 → 다 → 나","라 → 다 → 가 → 나","가 → 다 → 라 → 나","나 → 다 → 라 → 가","라 → 가 → 나 → 다"],"answer":1,"exp":"먼저 휠체어 브레이크를 잠그고 발을 바닥에 내린 뒤, 마비된 오른쪽 어깨와 몸통을 지지하며 건강한 손으로 바닥을 짚게 하고, 건강한 다리에 힘을 주어 천천히 내려앉게 합니다.","area":"이동·체위","box":{"kind":"steps","items":["가. 마비된 오른쪽 어깨와 몸통을 지지한다.","나. 건강한 다리에 힘을 주어 천천히 바닥에 내려앉게 한다.","다. 건강한 손으로 바닥을 짚게 한다.","라. 휠체어 브레이크를 잠그고 발받침대를 올려 두 발을 바닥에 내린다."]}},{"n":58,"sub":"실기","stem":"오른쪽 편마비 대상자가 지팡이나 보행기 없이 난간을 잡고 계단을 올라가는 방법으로 옳은 것은?","options":["오른손으로 난간을 잡은 뒤 오른쪽 발을 먼저 계단 위로 올린다.","왼손으로 난간을 잡고 오른쪽 다리를 먼저 올린 뒤 왼쪽 다리를 끌어올린다.","왼손으로 난간을 잡고 왼쪽 다리를 먼저 올린 뒤 오른쪽 다리를 끌어올린다.","오른손으로 난간을 잡은 뒤 왼쪽 발을 먼저 계단 위로 올린다.","양손으로 난간을 놓고 마비된 오른쪽 다리만 먼저 올린다."],"answer":3,"exp":"편마비 대상자가 계단을 오를 때는 건강한 손(왼손)으로 난간을 잡고 건강한 다리(왼쪽)를 먼저 올린 뒤 마비된 다리를 끌어올립니다. 내려갈 때는 마비된 다리를 먼저 내려놓습니다.","area":"이동·체위"},{"n":59,"sub":"실기","stem":"욕창 예방을 위한 자세 변환용 쿠션(방석·베개)을 고르는 기준으로 가장 적절한 것은?","options":["커버를 벗겨 세탁할 수 없어야 한다.","몸이 파묻힐 만큼 푹신하고 잘 미끄러지는 재질이 좋다.","변색되기 쉬운 천으로 속이 보이게 해야 한다.","커버를 분리해 세탁·소독할 수 있고, 체중을 지지하며 미끄러짐과 압박을 줄여 주는 재질이어야 한다.","지퍼가 밖으로 튀어나와 있어야 편하다."],"answer":4,"exp":"자세 변환용 쿠션과 방석은 커버를 분리해 세탁·소독할 수 있고, 압력을 분산해 체중을 지지하며, 미끄러지지 않고 지퍼 등 부속품이 피부를 찌르지 않는지 확인합니다.","area":"이동·체위"},{"n":60,"sub":"실기","stem":"거동이 불편한 대상자가 목욕의자를 안전하게 사용하도록 돕는 방법으로 옳은 것은?","options":["미끄러운 바닥에서 혼자 서서 옮겨 앉게 한다.","등받이 각도와 높이는 대상자가 앉은 후에 조정한다.","목욕 전에 등받이 각도·높이·바퀴 잠금장치를 미리 점검하고, 앉을 때 팔걸이나 등받이를 잡게 한다.","샤워기는 온수를 확인하지 않고 바로 틀어 준다.","미끄럼 방지 매트는 욕실 밖에만 깐다."],"answer":3,"exp":"목욕의자는 대상자가 앉기 전에 높이와 등받이 각도, 브레이크를 점검·조정하고, 미끄럼 방지와 팔걸이를 잡게 하여 넘어짐을 예방합니다.","area":"일상생활지원"},{"n":61,"sub":"실기","stem":"당뇨병 대상자의 혈당 조절을 돕기 위해 당지수가 낮은 식품을 고르려 한다. 가장 적절한 것은?","options":["보리밥","찐감자","흰식빵","수박","흰쌀밥"],"answer":1,"exp":"보리밥, 잡곡밥, 두부, 채소처럼 당지수가 낮은 식품은 혈당을 천천히 올립니다. 흰쌀밥·흰식빵·찐감자·수박은 당지수가 높은 편입니다.","area":"식사·영양"},{"n":62,"sub":"실기","stem":"상온에서 며칠 두었다가 먹으면 익으면서 단맛과 영양이 좋아지는 후숙 과일로 옳은 것은?","options":["사과","딸기","바나나","포도","수박"],"answer":3,"exp":"후숙 과일은 수확 후 상온에서 두면 익으면서 단맛·향·영양이 좋아지는 과일로 바나나, 망고, 키위, 복숭아 등이 있습니다.","area":"식사·영양"},{"n":63,"sub":"실기","stem":"대상자의 침구를 청결하고 안전하게 관리하는 방법으로 옳은 것은?","options":["통풍이 안 되는 비닐 매트리스를 깐다.","시트에 구멍이 나도 그대로 사용한다.","햇볕 건조는 침구를 두껍게 겹쳐 오래 한다.","베개 속은 열에 강한 플라스틱 조각으로 채운다.","침구는 오염되면 즉시 교환하고, 통기성과 흡습성이 좋고 세탁·건조가 쉬운 소재를 사용한다."],"answer":5,"exp":"침구는 땀과 삼출물로 오염되기 쉬워 오염 시 즉시 교환하고 정기적으로 세탁·건조합니다. 통기성과 흡습성이 좋고 피부 자극이 적은 소재, 세탁 가능한 매트리스 커버를 선택합니다.","area":"일상생활지원"},{"n":64,"sub":"실기","stem":"옷감에 '비틀어 짜는 모양 안에 약하게'라고 적힌 세탁 표시가 있었다. 이 표시의 의미로 옳은 것은?","options":["손으로 짜면 안 된다.","드라이클리닝으로만 세탁한다.","산소계 표백제를 사용할 수 없다.","세탁기에서 약하게, 짧은 시간만 짜야 한다.","다림질 온도를 낮춰야 한다."],"answer":4,"exp":"'짜기' 기호에 '약하게'가 붙으면 짜거나 탈수하는 강도를 약하게, 세탁기에서는 단시간에 짜라는 뜻입니다. 짜기 금지를 뜻하는 X 표시와 구별합니다.","area":"일상생활지원"},{"n":65,"sub":"실기","stem":"세탁 표시 중 옷걸이 모양에 그늘을 뜻하는 빗금이 함께 있는 기호가 있다. 올바른 세탁 방법은?","options":["옷걸이에 걸어 햇볕에서 건조한다.","세탁기에서 고온으로 회전 건조한다.","옷걸이를 빼고 뉘어서 햇볕에 건조한다.","옷걸이에 걸어 드라이클리닝한다.","옷걸이에 걸어 그늘에서 건조한다."],"answer":5,"exp":"옷걸이 기호는 옷걸이에 걸어 건조하라는 뜻이고, 빗금은 그늘 건조를 나타냅니다. 둘이 합쳐지면 ‘옷걸이에 걸어 그늘에서 말림’입니다.","area":"일상생활지원"},{"n":66,"sub":"실기","stem":"치매 대상자의 병원 방문을 돕던 중 대상자가 불안해한다. 요양보호사가 해야 할 말로 가장 적절한 것은?","options":["“오늘 어디 가는지 기억나세요? 검사도 해야 해요.”","“검사 결과가 나쁘면 큰일 나니 정신 차리세요.”","“선생님, 지금 병원에 같이 가요. 제가 옆에 있으니 걱정하지 마세요.”","“이런 곳은 혼자서도 다녀오셔야 해요.”","“병원에 가면 주사 맞아야 해요. 아프지 않으려면 얌전히 계세요.”"],"answer":3,"exp":"치매 대상자에게는 짧고 간단한 문장으로, 지금 무엇을 함께 하며 곁에 있음을 알려 안심시킵니다. 기억을 시험하듯 묻거나 불안과 겁을 주는 말은 피합니다.","area":"치매대응"},{"n":67,"sub":"실기","stem":"치매 대상자의 약 복용을 돕는 방법으로 옳은 것은?","options":["약을 거부하면 식사에 섞어 몰래 먹인다.","약은 침대 머리맡에 두고 알아서 먹게 한다.","약과 함께 뜨거운 녹차를 먹게 한다.","복용 후 졸림·변비·불안 등 변화를 관찰해 기록하고 기관과 가족·의료진에 전달한다.","약의 양이나 횟수는 대상자가 원하면 바꿔 준다."],"answer":4,"exp":"치매 대상자의 약 복용은 정해진 시간과 용량을 지키게 하고, 복용 후 졸림·식욕 변화·변비·행동 변화 등 부작용을 관찰해 기록·보고합니다. 약을 몰래 섞어 먹이거나 임의로 조정해서는 안 됩니다.","area":"치매대응"},{"n":68,"sub":"실기","stem":"치매 초기 대상자가 규칙적으로 운동하도록 돕는 방법으로 옳은 것은?","options":["매일 운동 시간과 장소를 계속 바꾼다.","좋아하고 익숙한 운동을 정해진 시간에 반복하고, 걷기 시간은 조금씩 늘려 간다.","처음부터 오래, 강하게 운동하도록 시킨다.","운동 중 피곤해하면 마지막까지 참게 한다.","낙상이 걱정되므로 운동은 시키지 않는다."],"answer":2,"exp":"치매 대상자는 익숙한 장소에서 좋아하는 운동을 정해진 시간에 반복하면 참여하기 쉽고, 걷기 시간과 거리는 서서히 늘리며 피로와 낙상 신호를 살펴야 합니다.","area":"치매대응"},{"n":69,"sub":"실기","stem":"골절 위험이 높은 치매 대상자의 낙상을 예방하는 환경 조성으로 옳은 것은?","options":["야간에도 바닥에 물건을 두지 않고, 침대에서 화장실까지 조명을 켜 두며 미끄럼 방지와 손잡이를 설치한다.","방을 어둡게 해서 대상자가 일어나지 않게 한다.","문 잠금장치를 이중으로 해 방 밖으로 나오지 못하게 한다.","카펫 가장자리를 들떠 있게 깐다.","침대를 아주 높여 일어서기 쉽게 한다."],"answer":1,"exp":"낙상 예방 환경은 밝은 야간 조명, 장애물 없는 이동 동선, 미끄럼 방지 매트, 화장실·복도 손잡이, 적절한 침대 높이입니다. 이유 없이 가두거나 어둡게 하는 것은 오히려 불안과 낙상을 키웁니다.","area":"치매대응"},{"n":70,"sub":"실기","stem":"식사 시간이 되었는데 치매 대상자가 수저를 들지 않고 음식만 멍하니 바라본다. 가장 적절한 대처는?","options":["“빨리 드세요.” 하고 반복해서 재촉한다.","여러 반찬을 한 그릇에 섞어 빠르게 먹게 한다.","“안 드시면 치워 버릴 거예요.”라고 말한 뒤 기다린다.","대상자 눈앞에서 식기를 치운다.","수저를 손에 쥐여 주고 ‘수저로 떠서 입으로’처럼 한 단계씩 시범을 보여 따라 하게 한다."],"answer":5,"exp":"치매 대상자는 식사 도구 사용이나 순서를 잊어 멍하니 있을 수 있습니다. 수저를 쥐여 주고 한 단계씩 짧게 설명하고 시범을 보여 주며 기다려 줍니다.","area":"치매대응"},{"n":71,"sub":"실기","stem":"밤에 치매 대상자가 베갯속을 꺼내 “솜사탕이다.”라며 입으로 가져가려 한다. 요양보호사의 대처로 가장 적절한 것은?","options":["“그건 음식이 아니니 먹지 마세요.”라고 혼낸다.","삼킬 수 있는 물건을 치우고 뜯기지 않는 수건·전용 베개로 바꾸며, 삼킨 경우 기관에 알리고 상태를 확인한다.","그대로 두고 다음 날 베개를 바꾼다.","억지로 손을 잡고 자리에 눕힌다.","먹어도 된다고 말하고 다른 간식을 준다."],"answer":2,"exp":"인지기능 저하로 먹지 못하는 물건을 먹으려 할 때는 조용히 치우고 뜯기지 않는 침구로 바꿉니다. 강제로 뺏거나 혼내지 말고, 삼킨 경우 즉시 기관과 의료진에게 알려 상태를 확인합니다.","area":"치매대응"},{"n":72,"sub":"실기","stem":"새벽 2시, 치매 대상자가 배를 움켜잡은 채 방을 왔다 갔다 한다. 먼저 해야 할 일은?","options":["어둠 속에서 혼자 산책하게 둔다.","배회 동선을 막고 방에 가둔다.","배가 아파도 괜찮겠거니 하고 식사를 준비한다.","조명을 모두 끄고 잠을 재촉한다.","표정과 몸짓을 살피며 “어디가 아프세요?” 하고 복통·화장실 욕구 등 신체적 원인을 확인한다."],"answer":5,"exp":"치매 대상자의 배회와 불안은 통증, 배뇨·배변 욕구, 배고픔, 환경 변화 같은 신체·환경적 원인이 있을 수 있으므로 먼저 원인을 확인하고 안전하게 함께 움직여 줍니다.","area":"치매대응"},{"n":73,"sub":"실기","stem":"해가 지기 시작하면 치매 대상자가 “집에 가야 해.”라며 현관을 서성이고 불안해한다. 요양보호사의 대처로 가장 적절한 것은?","options":["“여기가 집이에요. 어디 가려고요?”라며 자리를 막는다.","해가 지면 불안해지는 것은 당연하다며 방에 혼자 둔다.","밤이 왔다고 말하며 불을 다 끈다.","현관문을 큰 자물쇠로 잠그고 열쇠를 감춘다.","“바깥이 어두워졌네요. 여기서 저녁 드시고 함께 쉬어요.”처럼 안심시키고, 조명을 밝게 하며 좋아하는 활동·익숙한 물건으로 마음을 돌린다."],"answer":5,"exp":"일몰 전후에 불안이 심해지는 해 질 녘 증후군에는 조명을 밝게 하고 익숙한 소리·물건·활동으로 안심시킵니다. 대상자의 말을 부정하지 않고 곁을 지켜 줍니다.","area":"치매대응"},{"n":74,"sub":"실기","stem":"아래 상황에서 요양보호사가 건넬 가장 알맞은 말은?","options":["“맞아요, 국이 좀 짜네요. 다음에는 제가 도와드릴게요.”","“어르신, 국을 짜게 끓이면 안 되지요.”","“맛없으면 드시지 마세요. 저도 어쩔 수 없어요.”","“따님이 짜다고 하셔서 서운하시겠어요. 정성껏 끓였는데 속상하시지요.”","“다음부터는 소금을 반만 넣으세요. 쉬운 일이잖아요.”"],"answer":4,"exp":"치매 대상자의 화는 기억·인지 저하로 상처받은 감정에서 나옵니다. 내용을 따지기보다 ‘서운하셨겠어요’처럼 감정을 인정해 주고, 가족에게도 대상자의 상태를 이해하도록 돕습니다.","area":"치매대응","box":{"kind":"dialogue","lines":["딸: 엄마, 국이 너무 짜요! 소금을 얼마나 넣은 거예요?","대상자: 그럼 네가 해 먹어. 나는 이제 아무도 안 먹여!","요양보호사: (대상자에게 다가가) ( )"]}},{"n":75,"sub":"실기","stem":"아래 조건에 맞는 어르신께 실시하기에 가장 알맞은 인지자극 활동은?","options":["오늘의 날짜·날씨·할 일을 정리해 ‘뇌 건강 일기’를 쓰게 한다.","탬버린을 흔들어 리듬에 맞춰 손뼉을 치게 한다.","손 모양을 따라 똑같이 만들게 한다.","물건을 보고 이름을 따라 말하게 한다.","손가락을 하나씩 접으며 숫자를 세게 한다."],"answer":1,"exp":"경도 인지저하이거나 인지기능이 거의 정상인 대상자에게는 날짜·날씨·할 일을 스스로 정리하는 일기 쓰기처럼 읽고 쓰며 계획하는 활동이 적합합니다. 단순 손 동작 위주의 활동은 인지기능이 더 떨어진 대상자에게 맞습니다.","area":"치매대응","box":{"kind":"bullets","items":["인지기능 훈련에 관심을 보이며 참여할 수 있는 대상자","일상적인 대화에 문제가 없고 인지기능이 거의 정상인 대상자"]}},{"n":76,"sub":"실기","stem":"집중호우로 하천이 범람할 수 있다는 재난 문자를 받았다. 가정에서의 예방·대비 행동으로 옳은 것은?","options":["전기를 사용해 조명을 계속 켜 두고 지하실에 내려가 물을 빼 본다.","전기 차단기와 가스 밸브를 내리고, 수돗물 오염에 대비해 욕조에 물을 받아 두며, 하천변·지하차도·지하 주차장에 가지 않는다.","냇가 다리 밑으로 피해 가 차를 세운다.","하천 수위를 보러 둑 끝까지 걸어간다.","비가 그칠 때까지 엘리베이터를 타고 지하로 내려간다."],"answer":2,"exp":"호우·수해 대비는 전기와 가스 차단, 생활용수 확보, 저지대·하천변·지하공간 접근 금지가 기본입니다. 무리하게 물을 빼거나 수위를 보러 가는 것은 매우 위험합니다.","area":"안전·응급"},{"n":77,"sub":"실기","stem":"대상자가 부엌칼에 손바닥을 깊게 베어 피가 많이 난다. 요양보호사의 응급처치로 옳은 것은?","options":["상처에 흙을 묻혀 지혈한다.","피가 멈출 때까지 상처를 물로 씻기만 한다.","상처를 입으로 핥아 소독한다.","붕대를 느슨하게 감고 손을 심장보다 높이 든다.","장갑을 끼고 깨끗한 멸균거즈로 상처를 직접 압박하며 지혈하고, 출혈이 심하면 병원으로 간다."],"answer":5,"exp":"출혈 시에는 장갑을 끼고 멸균거즈나 깨끗한 천으로 상처를 직접 압박해 지혈합니다. 피가 배어 나오면 패드를 겹쳐 덮고, 출혈이 계속되면 즉시 의료기관으로 가야 합니다.","area":"안전·응급"},{"n":78,"sub":"실기","stem":"한꺼번에 여러 대상자의 이상을 발견했다. 가장 먼저 응급처치와 119 연락이 필요한 대상자는?","options":["식은땀을 흘리며 어지러워하는 대상자","팔목에 작은 멍이 든 대상자","의식이 없고 호흡이 없는 대상자","가벼운 설사를 한 번 한 대상자","체온이 37.4℃로 약간 오른 대상자"],"answer":3,"exp":"응급처치의 우선순위는 기도·호흡·의식 등 생명이 위험한 상태가 먼저입니다. 의식과 호흡이 없는 대상자는 즉시 119에 연락하고 심폐소생술을 시작합니다.","area":"안전·응급"},{"n":79,"sub":"실기","stem":"길가에서 의식을 잃고 쓰러진 사람을 발견했다. 성인 심폐소생술의 기본 순서로 옳은 것은?","options":["가슴압박 → 반응 확인 → 도움 요청 → 호흡 확인 → 회복 자세","반응 확인 → 가슴압박 30회 → 도움 요청 → 인공호흡 2회 → 회복 자세","반응 확인 → 119 도움 요청 → 호흡 확인 → 가슴압박 30회·인공호흡 2회 반복 → 회복 자세","도움 요청 → 가슴압박 → 반응 확인 → 호흡 확인 → 회복 자세","반응 확인 → 인공호흡 2회 → 가슴압박 30회 → 도움 요청 → 회복 자세"],"answer":3,"exp":"성인 심폐소생술은 반응 확인 → 119 도움 요청 → 호흡 확인 → 가슴압박 30회와 인공호흡 2회 반복 → 회복 자세 순으로 시행합니다.","area":"안전·응급"},{"n":80,"sub":"실기","stem":"성인 심폐소생술에서 가슴압박을 해야 하는 위치로 옳은 것은?","options":["목뿔뼈 바로 아래","흉골 위쪽(어깨뼈 사이 높이)","명치 끝(흉골 하단) 바로 아래","왼쪽 젖꼭지 바로 아래 갈비뼈","가슴뼈(흉골) 아래쪽 절반, 양 젖꼭지를 이은 선의 가운데"],"answer":5,"exp":"가슴압박은 가슴뼈(흉골) 아래쪽 1/2, 양 젖꼭지를 이은 선의 중앙에 손바닥 뒤꿈치를 놓고 시행합니다. 손가락이 갈비뼈에 닿지 않게 하고 약 5cm 깊이로 강하고 빠르게 압박합니다.","area":"안전·응급"}]}]};
+</script>
+<script>
+(function(){
+'use strict';
+var DATA = window.MOCK_DATA;
+var EXAMS = DATA.exams;
+var BY_ID = {};
+EXAMS.forEach(function(e){ BY_ID[e.id] = e; });
+var META = { exam: '', date: '', time_minutes: DATA.timeMinutes, total: 80,
+             written_total: DATA.writtenTotal, practical_total: DATA.practicalTotal,
+             pass_written: DATA.passWritten, pass_practical: DATA.passPractical };
+var E = null, QS = [], N = 0, BY_N = {};
+function loadExam(id){
+  E = BY_ID[id] || null;
+  QS = E ? E.questions : [];
+  N = QS.length;
+  BY_N = {};
+  QS.forEach(function(q){ BY_N[q.n] = q; });
+}
+var EXAM_MS = META.time_minutes * 60 * 1000;
+var WRITTEN_TOTAL = META.written_total;
+var PRACTICAL_TOTAL = META.practical_total;
+var PASS_W = META.pass_written;
+var PASS_P = META.pass_practical;
+var CHO = ['①','②','③','④','⑤'];
+
+/* ---------- storage ---------- */
+var mem = {};
+var LS = {
+  get: function(k){ try { var v = localStorage.getItem(k); return v === null ? null : v; } catch(e){ return (k in mem) ? mem[k] : null; } },
+  set: function(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} mem[k] = String(v); },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} delete mem[k]; }
+};
+var SS = {
+  get: function(k){ try { return sessionStorage.getItem(k); } catch(e){ return ('s_' + k) in mem ? mem['s_' + k] : null; } },
+  set: function(k, v){ try { sessionStorage.setItem(k, String(v)); } catch(e){} mem['s_' + k] = String(v); },
+  del: function(k){ try { sessionStorage.removeItem(k); } catch(e){} delete mem['s_' + k]; }
+};
+function P(){ return (E ? E.id : 'none') + '_'; }
+var K = {
+  examKey: function(id, tail){ return id + '_' + tail; },
+  ans: function(n){ return P() + 'ans_' + n; },
+  chk: function(n){ return P() + 'chk_' + n; },
+  status: function(){ return P() + 'status'; },
+  started: function(){ return P() + 'started_at'; },
+  end: function(){ return P() + 'end_at'; },
+  submitted: function(){ return P() + 'submitted_at'; },
+  auto: function(){ return P() + 'auto'; },
+  font: 'pref_font',
+  layout: 'pref_layout',
+  mode: 'pref_mode',
+  seat: 'examinee_seat',
+  no: 'examinee_no',
+  name: 'examinee_name'
+};
+var DEF = { seat: '01', no: '35000001', name: '응시자' };
+
+/* ---------- state ---------- */
+var MODE = 'auto';
+var S = {
+  screen: 'hub',
+  page: 1,
+  dialog: null,
+  modal: null,
+  omrOpen: false,
+  reviewFilter: 'all',
+  reviewIdx: 0,
+  noteScrollQn: null
+};
+var timerId = null;
+var lastCols = null;
+
+/* ---------- helpers ---------- */
+function $(sel, root){ return (root || document).querySelector(sel); }
+function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function getAns(n){ var v = LS.get(K.ans(n)); return (v && /^[1-5]$/.test(v)) ? +v : 0; }
+function setAns(n, o){ LS.set(K.ans(n), String(o)); }
+function isChk(n){ return LS.get(K.chk(n)) === '1'; }
+function getFont(){ var v = parseInt(LS.get(K.font) || '100', 10); return (v === 80 || v === 100 || v === 125) ? v : 100; }
+function getLayout(){ return LS.get(K.layout) === '2' ? 2 : 1; }
+function getWho(){ return { seat: LS.get(K.seat) || DEF.seat, no: LS.get(K.no) || DEF.no, name: LS.get(K.name) || DEF.name }; }
+function isWide(){ if (MODE === 'mobile') return false; if (MODE === 'pc') return window.innerWidth >= 760; return window.innerWidth >= 1024; }
+function cols(){ return (getLayout() === 2 && isWide()) ? 2 : 1; }
+function totalPages(){ return Math.ceil(N / cols()); }
+function pageOf(q){ return Math.ceil(q / cols()); }
+
+var IC = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  pinkCheck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#1F3352" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 6.6V12l3.7 2.2"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l5 5v15H6V2zm7 1.8V8h4.2L13 3.8zM8.6 11h7v1.7h-7V11zm0 3.2h7v1.7h-7v-1.7zm0 3.2h5v1.7h-5v-1.7z"/></svg>',
+  docx: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h8l5 5v15H6V2zm7 1.8V8h4.2L13 3.8zM9.2 11.3l1.6 2.1 1.6-2.1h1.5l-2.3 2.9 2.4 3h-1.6l-1.6-2.1-1.6 2.1H7.7l2.4-3-2.3-2.9h1.4z"/></svg>',
+  exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h8a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-8"/><path d="M13 12H3"/><path d="M7 8l-4 4 4 4"/></svg>'
+};
+
+/* ---------- timer ---------- */
+function remainingMs(){ var end = Number(LS.get(K.end())) || 0; return Math.max(0, end - Date.now()); }
+function fmtLong(ms){ var t = Math.max(0, Math.ceil(ms / 1000)); var m = Math.floor(t / 60), s = t % 60; if (m <= 0) return s + '초'; return m + '분 ' + pad2(s) + '초'; }
+function fmtShort(ms){ var t = Math.max(0, Math.ceil(ms / 1000)); return pad2(Math.floor(t / 60)) + ':' + pad2(t % 60); }
+function updateTimerUI(){
+  var ms = remainingMs();
+  $$('[data-time-left]').forEach(function(el){ el.textContent = el.dataset.timeLeft === 'short' ? fmtShort(ms) : fmtLong(ms); });
+}
+function startTimer(){ stopTimer(); updateTimerUI(); timerId = setInterval(tick, 250); }
+function stopTimer(){ if (timerId) { clearInterval(timerId); timerId = null; } }
+function tick(){
+  if (S.screen !== 'exam') { stopTimer(); return; }
+  var ms = remainingMs();
+  if (ms <= 0) { finishExam(true); renderApp(); return; }
+  if (ms <= 600000 && !SS.get('warn10')) { if (!S.modal) { SS.set('warn10', '1'); if (ms > 300000) { S.modal = { type: 'notice', title: '시험 종료 10분 전', body: '<p>시험 종료 <b>10분 전</b>입니다. 남은 시간을 확인하시기 바랍니다.</p>' }; renderOverlay(); } } }
+  if (ms <= 300000 && !SS.get('warn5')) { if (!S.modal) { SS.set('warn5', '1'); S.modal = { type: 'notice', title: '시험 종료 5분 전', body: '<p>시험 종료 <b>5분 전</b>입니다. 남은 시간을 확인하시기 바랍니다.</p>' }; renderOverlay(); } }
+  updateTimerUI();
+}
+
+/* ---------- flow ---------- */
+function startExam(){
+  var now = Date.now();
+  LS.set(K.started(), String(now));
+  LS.set(K.end(), String(now + EXAM_MS));
+  LS.set(K.status(), 'running');
+  SS.del('warn10'); SS.del('warn5');
+  SS.set('cur_q_' + (E ? E.id : 'x'), '1');
+  S.page = 1; S.screen = 'exam'; S.modal = null; S.dialog = null; S.omrOpen = false;
+  startTimer();
+  renderApp();
+}
+function finishExam(auto){
+  stopTimer();
+  var now = Date.now();
+  if (auto) LS.set(K.auto(), '1'); else LS.del(K.auto());
+  LS.set(K.status(), 'submitted');
+  LS.set(K.submitted(), String(now));
+  S.modal = null; S.dialog = null; S.omrOpen = false;
+  S.screen = 'result';
+}
+function clearExamData(){
+  for (var i = 1; i <= N; i++) { LS.del(K.ans(i)); LS.del(K.chk(i)); }
+  [K.status(), K.started(), K.end(), K.submitted(), K.auto()].forEach(function(k){ LS.del(k); });
+  SS.del('cur_q'); if (E) SS.del('cur_q_' + E.id); SS.del('warn10'); SS.del('warn5');
+}
+function resetAll(startFresh){
+  clearExamData();
+  S.page = 1; S.reviewFilter = 'all'; S.reviewIdx = 0; S.modal = null; S.dialog = null; S.omrOpen = false;
+  if (startFresh) { startExam(); }
+  else { S.screen = 'start'; renderApp(); }
+}
+
+/* ---------- summary ---------- */
+function summary(){
+  var sub = {
+    '필기': { name: '요양보호론(필기시험)', total: WRITTEN_TOTAL, correct: 0, wrong: 0, blank: 0, pass: PASS_W },
+    '실기': { name: '실기시험', total: PRACTICAL_TOTAL, correct: 0, wrong: 0, blank: 0, pass: PASS_P }
+  };
+  var wrong = [], blank = [], correct = [];
+  QS.forEach(function(q){
+    var a = getAns(q.n);
+    if (!a) { sub[q.sub].blank++; blank.push(q.n); }
+    else if (a === q.answer) { sub[q.sub].correct++; correct.push(q.n); }
+    else { sub[q.sub].wrong++; wrong.push(q.n); }
+  });
+  var wOk = sub['필기'].correct >= PASS_W, pOk = sub['실기'].correct >= PASS_P;
+  return { sub: sub, wrong: wrong, blank: blank, correct: correct, wOk: wOk, pOk: pOk, passed: wOk && pOk, totalCorrect: correct.length, totalPct: ((correct.length / N) * 100).toFixed(1) };
+}
+function reviewList(filter){
+  return QS.filter(function(q){
+    var a = getAns(q.n);
+    if (filter === 'wrong') return a && a !== q.answer;
+    if (filter === 'unanswered') return !a;
+    if (filter === 'correct') return a === q.answer;
+    return true;
+  });
+}
+function countUnanswered(){ var c = 0; QS.forEach(function(q){ if (!getAns(q.n)) c++; }); return c; }
+function countChecked(){ var c = 0; QS.forEach(function(q){ if (isChk(q.n)) c++; }); return c; }
+
+/* ---------- top bars ---------- */
+function seatInfoHTML(w){
+  return '<div class="seat" aria-label="좌석번호 ' + esc(w.seat) + '">' + esc(w.seat) + '</div>' +
+    '<div class="who"><div>응시번호: <b>' + esc(w.no) + '</b></div><div>성명: <b>' + esc(w.name) + '</b></div></div>';
+}
+function examTopbarHTML(){
+  var w = getWho();
+  var f = getFont(), ly = getLayout();
+  function fg(v, sz){
+    return '<span class="fg-wrap"><button type="button" class="fg-btn' + (f === v ? ' on' : '') + '" data-act="font" data-font="' + v + '" aria-pressed="' + (f === v) + '" aria-label="글자 크기 ' + v + '퍼센트"><span class="ga" style="font-size:' + sz + 'px">가</span></button><span class="fg-pct">' + v + '%</span></span>';
+  }
+  var wide = '<div class="tb-wide">' +
+    '<div class="tb-left">' + seatInfoHTML(w) + '</div>' +
+    '<h1 class="tb-title">' + esc(E ? E.title : '요양보호사 실전 모의고사') + '</h1>' +
+    '<div class="tb-right">' +
+      '<div class="fg-group"><span class="ctrl-label">글자<br>크기</span><div class="fg-btns">' + fg(80, 15) + fg(100, 18) + fg(125, 22) + '</div></div>' +
+      '<span class="tb-sep"></span>' +
+      '<div class="fg-group"><span class="ctrl-label">화면<br>배치</span><div class="fg-btns">' +
+        '<span class="ly-wrap"><button type="button" class="ly-btn l1' + (ly === 1 ? ' on' : '') + '" data-act="layout" data-layout="1" aria-pressed="' + (ly === 1) + '" aria-label="1단 보기"></button><span class="fg-pct">1단 보기</span></span>' +
+        '<span class="ly-wrap"><button type="button" class="ly-btn l2' + (ly === 2 ? ' on' : '') + '" data-act="layout" data-layout="2" aria-pressed="' + (ly === 2) + '" aria-label="2단 보기"></button><span class="fg-pct">2단 보기</span></span>' +
+      '</div></div>' +
+      '<span class="tb-sep"></span>' +
+      '<div class="timer-pill" role="timer"><span class="clock-ic">' + IC.clock + '</span><div class="timer-txt"><div>제한시간: ' + META.time_minutes + '분</div><div class="left">남은시간: <b data-time-left="long">' + fmtLong(remainingMs()) + '</b></div></div></div>' +
+    '</div></div>';
+  var narrow = '<div class="tb-narrow">' +
+    '<div class="tbn-row1">' +
+      '<span class="seat sm" aria-label="좌석번호 ' + esc(w.seat) + '">' + esc(w.seat) + '</span>' +
+      '<div class="who sm"><div>응시번호 ' + esc(w.no) + '</div><div>성명 ' + esc(w.name) + '</div></div>' +
+      '<div class="timer-mini" role="timer"><span class="clock-ic sm">' + IC.clock + '</span><b data-time-left="short">' + fmtShort(remainingMs()) + '</b><span class="sr-only"> 남은시간</span></div>' +
+    '</div>' +
+    '<div class="tbn-row2">' +
+      '<div class="font-mini">' +
+        '<button type="button" class="' + (f === 80 ? 'on' : '') + '" data-act="font" data-font="80" aria-pressed="' + (f === 80) + '">가 80%</button>' +
+        '<button type="button" class="' + (f === 100 ? 'on' : '') + '" data-act="font" data-font="100" aria-pressed="' + (f === 100) + '">가 100%</button>' +
+        '<button type="button" class="' + (f === 125 ? 'on' : '') + '" data-act="font" data-font="125" aria-pressed="' + (f === 125) + '">가 125%</button>' +
+      '</div>' +
+      '<button type="button" class="omr-open" data-act="omr-open">답안 표기란</button>' +
+    '</div></div>';
+  return '<header class="topbar exam-top">' + wide + narrow + '</header>';
+}
+function simpleTopbarHTML(title){
+  var w = getWho();
+  return '<header class="topbar simple-top">' +
+    '<div class="tb-wide">' +
+      '<div class="tb-left">' + seatInfoHTML(w) + '</div>' +
+      '<h1 class="tb-title">' + esc(title) + '</h1>' +
+      '<div class="tb-right tb-right-spacer"></div>' +
+    '</div>' +
+    '<div class="tb-narrow"><div class="tbn-row1">' +
+      '<span class="seat sm" aria-label="좌석번호 ' + esc(w.seat) + '">' + esc(w.seat) + '</span>' +
+      '<div class="who sm"><div>응시번호 ' + esc(w.no) + '</div><div>성명 ' + esc(w.name) + '</div></div>' +
+      '<span class="t-title-mini">' + esc(title) + '</span>' +
+    '</div></div>' +
+  '</header>';
+}
+
+/* ---------- question card ---------- */
+function boxHTML(q){
+  var b = q.box;
+  if (!b) return '';
+  if (b.kind === 'bullets') return '<div class="q-box bullets">' + b.items.map(function(t){ return '<div class="b-item">' + esc(t) + '</div>'; }).join('') + '</div>';
+  if (b.kind === 'steps') return '<div class="q-box steps">' + b.items.map(function(t){ return '<div class="b-line">' + esc(t) + '</div>'; }).join('') + '</div>';
+  if (b.kind === 'dialogue') return '<div class="q-box dialogue">' + b.lines.map(function(t){ return '<div class="b-line">' + esc(t) + '</div>'; }).join('') + '</div>';
+  if (b.kind === 'passage') return '<div class="q-box passage"><p>' + esc(b.text) + '</p></div>';
+  return '';
+}
+function figHTML(q){
+  if (!q.fig || !q.fig.length) return '';
+  return q.fig.map(function(f){
+    return '<figure class="q-fig"><img src="img/' + f + '" alt="문제 그림" loading="lazy"></figure>';
+  }).join('');
+}
+function firstFig(q){ return (q.fig && q.fig.length) ? ('img/' + q.fig[0]) : ''; }
+function optClassAndTags(q, o, ans, mode){
+  var cls = 'opt';
+  var tags = '';
+  if (mode === 'review') {
+    var isC = (o === q.answer), isM = (ans === o);
+    if (isC && isM) { cls += ' correct'; tags = '<span class="opt-tag both">정답 · 내 답안</span>'; }
+    else if (isC) { cls += ' correct'; tags = '<span class="opt-tag ok">정답</span>'; }
+    else if (isM) { cls += ' wrong'; tags = '<span class="opt-tag me">내 답안</span>'; }
+  } else if (ans === o) {
+    cls += ' selected';
+  }
+  return { cls: cls, tags: tags };
+}
+function optionsHTML(q, mode, ans){
+  var letters = [1,2,3,4,5];
+  return '<div class="options" role="' + (mode === 'exam' ? 'radiogroup' : 'group') + '" aria-label="선택지">' + letters.map(function(o){
+    var t = optClassAndTags(q, o, ans, mode);
+    if (mode === 'exam') {
+      return '<button type="button" class="' + t.cls + '" role="radio" aria-checked="' + (ans === o) + '" aria-label="' + o + '번 선택지" data-act="pick" data-qn="' + q.n + '" data-opt="' + o + '"><span class="onum">' + o + '</span><span class="otext">' + esc(q.options[o - 1]) + '</span></button>';
+    }
+    return '<button type="button" class="' + t.cls + '" aria-label="' + o + '번 선택지" disabled><span class="onum">' + o + '</span><span class="otext">' + esc(q.options[o - 1]) + '</span>' + t.tags + '</button>';
+  }).join('') + '</div>';
+}
+function matchTableHTML(q, mode, ans){
+  return '<div class="match-table" role="' + (mode === 'exam' ? 'radiogroup' : 'group') + '" aria-label="노인학대 유형과 사례 연결">' +
+    '<div class="mt-head"><span></span><span>' + esc(q.table.head[0]) + '</span><span>' + esc(q.table.head[1]) + '</span></div>' +
+    q.table.rows.map(function(row, i){
+      var o = i + 1;
+      var t = optClassAndTags(q, o, ans, mode);
+      if (mode === 'exam') {
+        return '<button type="button" class="' + t.cls + ' mt-row" role="radio" aria-checked="' + (ans === o) + '" data-act="pick" data-qn="' + q.n + '" data-opt="' + o + '"><span class="onum">' + o + '</span><span class="mt-cell">' + esc(row[0]) + '</span><span class="mt-cell">' + esc(row[1]) + '</span></button>';
+      }
+      return '<button type="button" class="' + t.cls + ' mt-row" disabled><span class="onum">' + o + '</span><span class="mt-cell">' + esc(row[0]) + '</span><span class="mt-cell">' + esc(row[1]) + t.tags + '</span></button>';
+    }).join('') +
+  '</div>';
+}
+function reviewBadgesHTML(q, ans){
+  var correct = ans === q.answer;
+  var html = '<div class="rev-badges">';
+  html += '<span class="badge ok">정답 ' + CHO[q.answer - 1] + '</span>';
+  if (!ans) html += '<span class="badge mut">무응답</span>';
+  else html += '<span class="badge ' + (correct ? 'ok' : 'bad') + '">내 답안 ' + CHO[ans - 1] + '</span>';
+  html += '</div>';
+  return html;
+}
+function questionCardHTML(q, mode){
+  if (!q) return '';
+  var ans = getAns(q.n);
+  var chk = isChk(q.n);
+  var subLabel = q.sub === '필기' ? '요양보호론(필기시험)' : '실기시험';
+  var right = (mode === 'exam')
+    ? '<button type="button" class="check-toggle' + (chk ? ' on' : '') + '" data-act="check" data-qn="' + q.n + '" aria-pressed="' + chk + '" aria-label="' + q.n + '번 문제 체크문제 표시">' + IC.check + '<span>체크문제</span></button>'
+    : reviewBadgesHTML(q, ans);
+  var opts = q.table ? matchTableHTML(q, mode, ans) : optionsHTML(q, mode, ans);
+  return '<article class="q-card' + (mode === 'review' ? ' review' : '') + '" data-qn="' + q.n + '">' +
+    '<div class="q-inner">' +
+      '<div class="q-top"><div class="q-title">문항풀이 <span class="subj">' + subLabel + '</span></div>' + right + '</div>' +
+      '<p class="q-inst">가장 적합한 답을 하나만 고르시오.</p>' +
+      '<p class="q-stem"><span class="chk-mark' + (chk ? ' show' : '') + '" aria-hidden="true">' + IC.pinkCheck + '</span><span class="q-no">' + q.n + '.</span> ' + esc(q.stem) + '</p>' +
+      boxHTML(q) + figHTML(q) + opts +
+    '</div>' +
+  '</article>';
+}
+function panesHTML(){
+  var c = cols();
+  if (c === 1) { return questionCardHTML(BY_N[S.page], 'exam'); }
+  var a = 2 * S.page - 1, b = a + 1;
+  return questionCardHTML(BY_N[a], 'exam') + (b <= N ? questionCardHTML(BY_N[b], 'exam') : '');
+}
+
+/* ---------- OMR ---------- */
+function omrListHTML(){
+  var c = cols();
+  var cur = {};
+  if (c === 1) cur[S.page] = 1; else { cur[2 * S.page - 1] = 1; if (2 * S.page <= N) cur[2 * S.page] = 1; }
+  var rows = QS.map(function(q){
+    var ans = getAns(q.n), chk = isChk(q.n);
+    var bubs = [1,2,3,4,5].map(function(o){
+      return '<button type="button" class="bub' + (ans === o ? ' sel' : '') + '" data-act="bub" data-qn="' + q.n + '" data-opt="' + o + '" aria-pressed="' + (ans === o) + '" aria-label="' + q.n + '번 ' + o + '번 선택지' + (ans === o ? ' 선택됨' : '') + '">' + o + '</button>';
+    }).join('');
+    return '<div class="omr-row' + (cur[q.n] ? ' current' : '') + '" data-qn="' + q.n + '">' +
+      '<span class="omr-chk" aria-hidden="true">' + (chk ? IC.pinkCheck : '') + '</span>' +
+      '<button type="button" class="omr-no" data-act="jump" data-qn="' + q.n + '" aria-label="' + q.n + '번 문제로 이동">' + pad2(q.n) + '</button>' +
+      '<div class="omr-bubs">' + bubs + '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="omr-list" id="omrList">' + rows + '</div>';
+}
+function omrPanelHTML(){
+  return '<aside class="omr-panel" id="omrPanel" aria-label="답안 표기란">' +
+    '<div class="omr-head">답안 표기란<button type="button" class="omr-close" data-act="omr-close" aria-label="답안 표기란 닫기">✕</button></div>' +
+    omrListHTML() + '</aside>';
+}
+function scrollOmrToCurrent(){
+  var list = document.getElementById('omrList'); if (!list) return;
+  var row = list.querySelector('.omr-row.current'); if (!row) return;
+  var top = row.offsetTop - (list.clientHeight - row.offsetHeight) / 2;
+  list.scrollTop = Math.max(0, Math.min(list.scrollHeight - list.clientHeight, top));
+}
+function updateOmrCurrent(){
+  var c = cols();
+  var cur = {};
+  if (c === 1) cur[S.page] = 1; else { cur[2 * S.page - 1] = 1; if (2 * S.page <= N) cur[2 * S.page] = 1; }
+  $$('#omrList .omr-row').forEach(function(r){ r.classList.toggle('current', !!cur[Number(r.dataset.qn)]); });
+}
+
+/* ---------- bottom bar ---------- */
+function bottomBarHTML(){
+  var total = totalPages();
+  var unanswered = countUnanswered(), checked = countChecked();
+  return '<footer class="bottombar">' +
+    '<div class="bb-nav">' +
+      '<button type="button" class="bb-white" data-act="prev"' + (S.page <= 1 ? ' disabled' : '') + '>◀이전</button>' +
+      '<span class="bb-page" id="pageInfo">' + S.page + '/' + total + '</span>' +
+      '<button type="button" class="bb-white" data-act="next"' + (S.page >= total ? ' disabled' : '') + '>다음▶</button>' +
+    '</div>' +
+    '<div class="bb-actions">' +
+      '<button type="button" class="bb-white only-wide" data-act="dialog" data-tab="all">' + IC.doc + '<span>전체 문제 (<b data-count="all">' + N + '</b>)</span></button>' +
+      '<button type="button" class="bb-white only-wide" data-act="dialog" data-tab="check">' + IC.check + '<span>체크 문제 (<b data-count="check">' + checked + '</b>)</span></button>' +
+      '<button type="button" class="bb-white only-wide" data-act="dialog" data-tab="unanswered">' + IC.docx + '<span>안 푼 문제 (<b data-count="unanswered">' + unanswered + '</b>)</span></button>' +
+      '<button type="button" class="bb-white only-narrow" data-act="dialog" data-tab="all">' + IC.doc + '<span>문제 보기</span></button>' +
+      '<button type="button" class="bb-end" data-act="submit">' + IC.exit + '<span>답안 제출</span></button>' +
+    '</div>' +
+  '</footer>';
+}
+function refreshCounts(){
+  var u = countUnanswered(), c = countChecked();
+  $$('[data-count="unanswered"]').forEach(function(e){ e.textContent = String(u); });
+  $$('[data-count="check"]').forEach(function(e){ e.textContent = String(c); });
+}
+
+/* ---------- views ---------- */
+function viewExam(){
+  return '<div class="screen-exam">' + examTopbarHTML() +
+    '<div class="workspace">' +
+      '<section class="q-pane ' + (cols() === 2 ? 'two' : 'one') + '" id="qPane" aria-label="문제">' + panesHTML() + '</section>' +
+      omrPanelHTML() +
+    '</div>' +
+    bottomBarHTML() +
+  '</div>';
+}
+function examStatusOf(id){
+  var p = id + '_';
+  var st = LS.get(p + 'status');
+  if (st === 'submitted') return 'done';
+  if (st === 'running') {
+    var end = Number(LS.get(p + 'end_at')) || 0;
+    if (end && Date.now() < end) return 'live';
+    return 'done';
+  }
+  return 'new';
+}
+function examAnswered(id){
+  var c = 0, p = id + '_';
+  for (var i = 1; i <= 80; i++) { var v = LS.get(p + 'ans_' + i); if (v && /^[1-5]$/.test(v)) c++; }
+  return c;
+}
+function viewHub(){
+  var totalQ = 0;
+  EXAMS.forEach(function(e){ totalQ += e.questions.length; });
+  var ex = BY_ID['mock_1'];
+  var cards = '';
+  if (ex) {
+    var st = examStatusOf(ex.id);
+    var chip = '', cls = 'new';
+    if (st === 'live') { chip = '풀이 중 · ' + examAnswered(ex.id) + '/80'; cls = 'live'; }
+    else if (st === 'done') { chip = '채점 완료'; cls = 'done'; }
+    else { chip = '새로 풀기'; cls = 'new'; }
+    cards += '<section class="round"><div class="round-head"><h2>제1회 실전 모의고사<span class="hub-badge-exam">자체 출제</span></h2><span>2026 개정 표준교재 범위 · 80문항 · ' + META.time_minutes + '분</span></div>' +
+      '<div class="var-grid"><button type="button" class="var" data-act="open-exam" data-exam="' + ex.id + '">' +
+      '<b>제1회 실전 모의고사</b><small>요양보호론 35 + 요양보호실기 45 · 5지선다 · 문항당 1점</small>' +
+      '<span class="st ' + cls + '">' + chip + '</span></button></div></section>';
+  }
+  var upBtns = (DATA.upcomingRounds || []).map(function(r){
+    return '<button type="button" class="var" disabled><b>제' + r + '회</b>' +
+      '<small>80문항 · ' + META.time_minutes + '분</small><span class="st na">준비 중</span></button>';
+  }).join('');
+  var up = upBtns ? '<section class="round"><div class="round-head"><h2>제2~' + (DATA.upcomingRounds[DATA.upcomingRounds.length - 1]) + '회 실전 모의고사</h2><span>준비 중</span></div>' +
+      '<div class="var-grid">' + upBtns + '</div></section>' : '';
+  var modeBtn = [['auto', '자동'], ['pc', 'PC'], ['mobile', '모바일']].map(function(m){
+    return '<button type="button" data-act="mode" data-mode="' + m[0] + '" class="' + (MODE === m[0] ? 'on' : '') + '">' + m[1] + '</button>';
+  }).join('');
+  return '<div class="hub">' +
+    '<header class="hub-head"><div class="hub-head-in"><div>' +
+      '<h1 class="hub-title">요양보호사 실전 모의고사</h1>' +
+      '<p class="hub-sub">2026 개정 표준교재 범위 자체 출제 · 제1회 ' + totalQ + '문항(필기 35 + 실기 45) · 5지선다 · ' + META.time_minutes + '분</p>' +
+    '</div><div class="hub-mode" role="group" aria-label="화면 모드">' + modeBtn + '</div></div></header>' +
+    '<main class="hub-body"><div class="hub-wrap">' + cards + up +
+      '<p class="mode-note" id="modeNote">화면 폭이 좁아 PC 배치가 적용되지 않았습니다. 가로 760px 이상 화면에서 열면 PC CBT 배치로 표시됩니다.</p>' +
+      '<p class="hub-note">회차를 선택하면 <b>' + META.time_minutes + '분</b> 타이머와 함께 시험이 시작됩니다(문항당 ' + (DATA.minutesPerQuestion || 1) + '분 기준). ' +
+      '답안은 회차별로 저장되어 새로고침하거나 앱을 닫았다 다시 열어도 이어서 풀 수 있고, 회차 목록으로 나가면 그 회차의 답안은 초기화됩니다.<br>' +
+      '채점하면 과목별 60%(요양보호론 35문항 중 21문항, 요양보호실기 45문항 중 27문항) 이상을 각각 넘어야 합격이며, 틀린 문제는 해설이 붙은 오답 노트로 다시 볼 수 있습니다.<br>' +
+      '문항은 2026 개정 표준교재 범위에서 자체 출제한 것으로, 1회 80문항이 먼저 열려 있고 2~7회는 준비 중입니다.</p>' +
+      '<p class="hub-links"><a href="https://kky31105-hash.github.io/caregiver-cbt-38/" target="_blank" rel="noopener">기출 CBT 32~41회 풀기 →</a> <a href="https://kky31105-hash.github.io/">용쌤 요양보호사 정보 홈 →</a></p>' +
+    '</div></main></div>';
+}
+function viewStart(){
+  var w = getWho();
+  var st = examStatusOf(E.id);
+  var live = (st === 'live');
+  return '<div class="screen-start">' + simpleTopbarHTML('요양보호사 실전 모의고사') +
+    '<main class="start-wrap">' +
+      '<section class="start-card">' +
+        '<span class="start-chip">' + esc(E.title) + ' · ' + esc(E.date) + '</span>' +
+        '<h1 class="start-h1">요양보호사 실전 모의고사</h1>' +
+        '<p class="start-sub">실제 시험 화면과 같은 방식으로 ' + esc(E.title) + ' 자체 출제 80문항을 풀어 봅니다. 요양보호론(필기시험) 35문항과 요양보호실기(실기시험) 45문항이며, 2026 개정 표준교재 범위에서 자체 출제했습니다.</p>' +
+        '<div class="start-facts">' +
+          '<div><span>문항</span><b>80문항</b><small>필기 35 · 실기 45</small></div>' +
+          '<div><span>시험시간</span><b>' + META.time_minutes + '분</b><small>문항당 ' + (DATA.minutesPerQuestion || 1) + '분 · 화면 타이머</small></div>' +
+          '<div><span>문제형식</span><b>5지선다</b><small>객관식</small></div>' +
+          '<div><span>합격기준</span><b>각 60% 이상</b><small>필기 ' + PASS_W + ' · 실기 ' + PASS_P + '문항</small></div>' +
+        '</div>' +
+        '<div class="who-form">' +
+          '<label><span>좌석번호</span><input type="text" inputmode="numeric" maxlength="2" data-field="seat" value="' + esc(w.seat) + '" aria-label="좌석번호"></label>' +
+          '<label><span>응시번호</span><input type="text" inputmode="numeric" maxlength="12" data-field="no" value="' + esc(w.no) + '" aria-label="응시번호"></label>' +
+          '<label class="grow"><span>성명</span><input type="text" maxlength="12" data-field="name" placeholder="응시자" value="' + esc(w.name) + '" aria-label="성명"></label>' +
+        '</div>' +
+        '<button type="button" class="btn-primary" data-act="start">' + (live ? '이어서 풀기' : '시험 시작') + '</button>' +
+        '<div class="start-actions">' +
+          '<button type="button" class="btn-ghost" data-act="hub">다른 회차 선택</button>' +
+          (st === 'done' ? '<button type="button" class="btn-ghost" data-act="retry">새로 풀기</button>' : '') +
+        '</div>' +
+        '<p class="start-note">시작하면 ' + META.time_minutes + '분 타이머가 바로 흐릅니다(문항당 ' + (DATA.minutesPerQuestion || 1) + '분 기준). 답안과 체크 표시는 선택 즉시 저장되어 새로고침해도 이어집니다. 회차 목록으로 나가면 이 시험지의 답안은 초기화됩니다.</p>' +
+      '</section>' +
+      '<p class="start-src">출처: ' + esc(E.src) + ' · 합격기준: 필기·실기 각각 만점의 60% 이상(노인복지법 시행규칙 제29조의8)</p>' +
+    '</main>' +
+  '</div>';
+}
+function fmtElapsed(ms){
+  var t = Math.max(0, Math.round(ms / 1000));
+  var m = Math.floor(t / 60), s = t % 60;
+  return m + '분 ' + pad2(s) + '초';
+}
+function viewResult(){
+  var s = summary();
+  var auto = LS.get(K.auto()) === '1';
+  var started = Number(LS.get(K.started())) || 0;
+  var submitted = Number(LS.get(K.submitted())) || Date.now();
+  var elapsed = started ? Math.min(EXAM_MS, Math.max(0, submitted - started)) : 0;
+  function card(key){
+    var d = s.sub[key];
+    var pct = (d.correct / d.total * 100).toFixed(1);
+    var ok = d.correct >= d.pass;
+    return '<div class="res-card">' +
+      '<h3>' + d.name + '<span class="res-pill ' + (ok ? 'ok' : 'no') + '">' + (ok ? '합격' : '불합격') + '</span></h3>' +
+      '<div class="res-score"><b>' + d.correct + '</b> / ' + d.total + '문항 <em>' + pct + '점</em></div>' +
+      '<div class="res-bar"><span class="fill" style="width:' + Math.min(100, pct) + '%"></span><span class="mark" style="left:60%"></span></div>' +
+      '<p>정답 ' + d.correct + ' · 오답 ' + d.wrong + ' · 무응답 ' + d.blank + ' — 합격 기준 ' + d.total + '문항 중 ' + d.pass + '문항 이상(60%)</p>' +
+    '</div>';
+  }
+  var reason;
+  if (s.passed) reason = '필기·실기 모두 합격 기준(각 만점의 60% 이상)을 충족했습니다.';
+  else {
+    var r = [];
+    if (!s.wOk) r.push('필기 ' + s.sub['필기'].correct + '문항(기준 ' + PASS_W + '문항 이상)');
+    if (!s.pOk) r.push('실기 ' + s.sub['실기'].correct + '문항(기준 ' + PASS_P + '문항 이상)');
+    reason = r.join(', ') + '으로 합격 기준에 미달했습니다.';
+  }
+  var chips = '';
+  if (s.wrong.length) chips += '<div class="res-wrong"><h4>틀린 문제 (' + s.wrong.length + '문항)</h4><div class="chips">' + s.wrong.map(function(n){ return '<button type="button" class="chip" data-act="review-jump" data-filter="wrong" data-qn="' + n + '">' + n + '</button>'; }).join('') + '</div></div>';
+  if (s.blank.length) chips += '<div class="res-wrong"><h4>무응답 (' + s.blank.length + '문항)</h4><div class="chips">' + s.blank.map(function(n){ return '<button type="button" class="chip blank" data-act="review-jump" data-filter="unanswered" data-qn="' + n + '">' + n + '</button>'; }).join('') + '</div></div>';
+  if (!s.wrong.length && !s.blank.length) chips = '<div class="res-wrong"><h4>틀린 문제 · 무응답</h4><p style="margin:0;font-size:13.5px;color:#146C3F;font-weight:700;">모든 문제를 맞혔습니다.</p></div>';
+  return '<div class="screen-result">' + simpleTopbarHTML((E ? E.title + ' · ' : '') + '채점 결과') +
+    '<main class="result-wrap"><section class="res-top">' +
+      '<div class="res-banner ' + (s.passed ? 'pass' : 'fail') + '">' +
+        '<div class="res-banner-l">최종 결과</div>' +
+        '<div class="res-banner-v">' + (s.passed ? '합격' : '불합격') + '</div>' +
+        '<div class="res-banner-s">' + reason + '</div>' +
+      '</div>' +
+      '<div class="res-cards">' + card('필기') + card('실기') + '</div>' +
+      '<div class="res-total">' +
+        '<div class="res-total-head"><span>총점</span><b>' + s.totalCorrect + ' / ' + N + '문항</b><em>' + s.totalPct + '점</em></div>' +
+        '<ul>' +
+          '<li>정답 <b>' + s.totalCorrect + '</b></li>' +
+          '<li>오답 <b>' + s.wrong.length + '</b></li>' +
+          '<li>무응답 <b>' + s.blank.length + '</b></li>' +
+          '<li>제출 <b>' + (auto ? '시험 시간 종료로 자동 제출' : '본인이 제출') + '</b></li>' +
+          (started ? '<li>소요 시간 <b>' + fmtElapsed(elapsed) + '</b></li>' : '') +
+        '</ul>' + chips +
+      '</div>' +
+      '<div class="res-actions">' +
+        '<button type="button" class="btn-lg primary" data-act="review" data-filter="' + (s.wrong.length ? 'wrong' : (s.blank.length ? 'unanswered' : 'all')) + '">오답 노트 보기</button>' +
+        '<button type="button" class="btn-lg white" data-act="review" data-filter="all">전체 문제 보기</button>' +
+        '<button type="button" class="btn-lg danger" data-act="retry">처음부터 다시 풀기</button>' +
+        '<button type="button" class="btn-lg white" data-act="hub">다른 회차 선택</button>' +
+      '</div>' +
+      '<p class="res-note">합격 기준: 필기시험 35문항 중 ' + PASS_W + '문항 이상, 실기시험 45문항 중 ' + PASS_P + '문항 이상을 각각 충족해야 합니다(각 만점의 60% 이상, 노인복지법 시행규칙 제29조의8).<br>' + esc(E ? E.title : '') + ' · 출처: ' + esc(E ? E.src : '') + '.</p>' +
+    '</section></main>' +
+  '</div>';
+}
+/* ---------- 오답 노트 카드 ---------- */
+function areaLabel(q){ return q.area || (q.sub === '필기' ? '필기' : '실기'); }
+function optText(q, o){
+  var t = (q.options && q.options[o - 1]) || '';
+  return t ? t : ('그림 보기 ' + o + '번');
+}
+function noteFigSrc(f){ return (typeof IMG !== 'undefined' && IMG[f]) ? IMG[f] : ('img/' + f); }
+function noteCardHTML(q, ans){
+  var correct = (ans === q.answer);
+  var head = '<div class="note-head">' +
+    '<span class="note-no">' + q.n + '번</span>' +
+    '<span class="note-exam">' + esc(E ? E.title : '') + '</span>' +
+    '<span class="note-sub' + (q.sub === '필기' ? '' : ' prac') + '">' + (q.sub === '필기' ? '필기' : '실기') + '</span>' +
+    '<span class="note-area">' + esc(areaLabel(q)) + '</span>' +
+  '</div>';
+  var stem = '<p class="note-stem"><span class="q-no">' + q.n + '.</span> ' + esc(q.stem) + '</p>';
+  var fig = (q.fig && q.fig.length) ? '<figure class="note-fig"><img src="' + noteFigSrc(q.fig[0]) + '" alt="문제 그림"></figure>' : '';
+  if (correct) {
+    return '<article class="note-card ok" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + fig +
+      '<div class="note-answers"><div class="note-choice ok"><span class="nc-label">정답 · 내 답안</span><span class="nc-num">' + q.answer + '</span><span class="nc-text">' + esc(optText(q, q.answer)) + '</span></div></div>' +
+    '</article>';
+  }
+  var meRow = ans
+    ? '<div class="note-choice bad"><span class="nc-label">내 답안</span><span class="nc-num">' + ans + '</span><span class="nc-text">' + esc(optText(q, ans)) + '</span></div>'
+    : '<div class="note-choice mut"><span class="nc-label">내 답안</span><span class="nc-num">–</span><span class="nc-text">무응답</span></div>';
+  var okRow = '<div class="note-choice ok"><span class="nc-label">정답</span><span class="nc-num">' + q.answer + '</span><span class="nc-text">' + esc(optText(q, q.answer)) + '</span></div>';
+  var ex = '';
+  if (q.exp) {
+    ex = '<div class="note-explain"><div class="ne-title">핵심 해설</div>' +
+      '<p class="ne-text">' + esc(q.exp) + '</p>' +
+      (q.tip ? '<p class="ne-tip"><b>실무 팁</b>' + esc(q.tip) + '</p>' : '') +
+    '</div>';
+  }
+  return '<article class="note-card wrong" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + fig +
+    '<div class="note-answers">' + meRow + okRow + '</div>' + ex +
+  '</article>';
+}
+function viewReview(){
+  var s = summary();
+  var f = S.reviewFilter;
+  var list = reviewList(f);
+  var wrongTotal = s.wrong.length + s.blank.length;
+  function chip(id, label, cnt){
+    return '<button type="button" class="rev-chip' + (f === id ? ' on' : '') + '" data-act="rev-filter" data-filter="' + id + '" role="tab" aria-selected="' + (f === id) + '">' + label + ' <b>' + cnt + '</b></button>';
+  }
+  var cards = list.map(function(q){ return noteCardHTML(q, getAns(q.n)); }).join('');
+  var content;
+  if (list.length) content = '<div class="note-grid">' + cards + '</div>';
+  else {
+    var msg = f === 'wrong' ? '틀린 문제가 없습니다. 모든 문제를 맞혔습니다.' : f === 'unanswered' ? '무응답 문제가 없습니다. 모든 문제에 답했습니다.' : f === 'correct' ? '맞은 문제가 없습니다.' : '문제가 없습니다.';
+    content = '<div class="review-empty">' + msg + '</div>';
+  }
+  var printHead = '<div class="note-print-head"><b>' + esc(E ? E.title : '') + ' 오답 노트</b><span>틀린 문항 ' + wrongTotal + '개 (오답 ' + s.wrong.length + ' · 무응답 ' + s.blank.length + ')</span></div>';
+  return '<div class="screen-review">' + simpleTopbarHTML((E ? E.title + ' · ' : '') + '오답 노트') +
+    '<div class="review-bar note-toolbar">' +
+      '<div class="note-summary">틀린 문항 <b>' + wrongTotal + '</b>개<span class="ns-sub">오답 ' + s.wrong.length + ' · 무응답 ' + s.blank.length + '</span></div>' +
+      '<div class="rev-chips" role="tablist" aria-label="문항 분류">' +
+        chip('all', '전체', N) + chip('wrong', '오답', s.wrong.length) + chip('unanswered', '무응답', s.blank.length) + chip('correct', '맞은 문제', s.correct.length) +
+      '</div>' +
+      '<button type="button" class="note-print-btn" data-act="print">인쇄</button>' +
+    '</div>' +
+    '<div class="review-scroll note-scroll" id="reviewScroll">' + printHead +
+      '<p class="note-hint">틀린 문항에만 핵심 해설을 표시합니다. 정답 문항에는 해설이 없습니다.</p>' + content +
+    '</div>' +
+    '<footer class="bottombar">' +
+      '<div class="bb-nav"><span class="note-count-inline">' + (list.length ? list.length + '문항 표시 중' : '') + '</span></div>' +
+      '<div class="bb-actions">' +
+        '<button type="button" class="bb-white" data-act="review-dialog">' + IC.doc + '<span>문제 목록</span></button>' +
+        '<button type="button" class="bb-end" data-act="to-result">' + IC.exit + '<span>결과로</span></button>' +
+      '</div>' +
+    '</footer>' +
+  '</div>';
+}
+
+/* ---------- dialog / modal ---------- */
+function dialogCardHTML(q, review){
+  var a = getAns(q.n), chk = isChk(q.n);
+  var meta;
+  if (review) {
+    if (!a) meta = '<span class="qd-ans mut">정답 ' + CHO[q.answer - 1] + ' · 무응답</span>';
+    else if (a === q.answer) meta = '<span class="qd-ans ok">정답 ' + CHO[q.answer - 1] + ' · 내 답안 ' + CHO[a - 1] + '</span>';
+    else meta = '<span class="qd-ans bad">정답 ' + CHO[q.answer - 1] + ' · 내 답안 ' + CHO[a - 1] + '</span>';
+  } else {
+    meta = a ? '<span class="qd-ans ok">내 답안 ' + CHO[a - 1] + '</span>' : '<span class="qd-ans mut">미응답</span>';
+  }
+  return '<button type="button" class="qd-card" data-act="qd-jump" data-qn="' + q.n + '">' +
+    '<span class="qd-badge">' + q.n + '</span>' +
+    '<span class="qd-main">' +
+      '<span class="qd-stem">' + esc(q.stem) + '</span>' +
+      (firstFig(q) ? '<img class="qd-thumb" src="' + firstFig(q) + '" alt="">' : '') +
+      '<span class="qd-meta">' + meta + (chk ? '<span class="qd-chk">' + IC.pinkCheck + ' 체크</span>' : '') + '</span>' +
+    '</span>' +
+  '</button>';
+}
+function dialogHTML(){
+  var d = S.dialog, review = !!d.review;
+  var tabs, list;
+  if (review) {
+    tabs = [
+      { id: 'all', label: '전체 문제', count: N },
+      { id: 'wrong', label: '오답', count: reviewList('wrong').length },
+      { id: 'unanswered', label: '무응답', count: reviewList('unanswered').length },
+      { id: 'correct', label: '맞은 문제', count: reviewList('correct').length }
+    ];
+    var tid = tabs.some(function(t){ return t.id === d.tab; }) ? d.tab : 'all';
+    list = reviewList(tid);
+  } else {
+    tabs = [
+      { id: 'all', label: '전체 문제', count: N },
+      { id: 'check', label: '체크 문제', count: countChecked() },
+      { id: 'unanswered', label: '안 푼 문제', count: countUnanswered() }
+    ];
+    var tid2 = tabs.some(function(t){ return t.id === d.tab; }) ? d.tab : 'all';
+    if (tid2 === 'check') list = QS.filter(function(q){ return isChk(q.n); });
+    else if (tid2 === 'unanswered') list = QS.filter(function(q){ return !getAns(q.n); });
+    else list = QS;
+  }
+  var tab = review ? (tabs.some(function(t){ return t.id === d.tab; }) ? d.tab : 'all') : (tabs.some(function(t){ return t.id === d.tab; }) ? d.tab : 'all');
+  var emptyMsg = tab === 'check' ? '체크한 문제가 없습니다.' : tab === 'unanswered' ? '안 푼 문제가 없습니다.' : tab === 'wrong' ? '틀린 문제가 없습니다.' : tab === 'correct' ? '맞은 문제가 없습니다.' : '문제가 없습니다.';
+  var grid = list.length ? list.map(function(q){ return dialogCardHTML(q, review); }).join('') : '<div class="qd-empty">' + emptyMsg + '</div>';
+  var note = review
+    ? '※ 전체/오답/무응답/맞은 문제 탭을 클릭하여 해당 문제를 확인할 수 있습니다.'
+    : '※ 전체/체크/안 푼 문제 탭을 클릭하여 해당 문제를 확인할 수 있습니다.';
+  return '<div class="modal-backdrop" data-act="dialog-backdrop">' +
+    '<div class="q-dialog" role="dialog" aria-modal="true" aria-labelledby="qdTitle">' +
+      '<div class="qd-head"><h2 id="qdTitle">문제 보기</h2><button type="button" class="qd-close" data-act="dialog-close" aria-label="문제 보기 닫기">✕</button></div>' +
+      '<div class="qd-body">' +
+        '<p class="qd-note">' + note + '</p>' +
+        '<p class="qd-note">' + (review ? '※ 문제를 클릭하면 해당 문항으로 이동합니다.' : '※ 문제를 클릭 시 해당 문제로 이동하여 답안 수정이 가능합니다. 회차 목록으로 나가면 이 시험지의 답안이 초기화됩니다.') + '</p>' +
+        '<div class="qd-tabs" role="tablist">' +
+          tabs.map(function(t){ return '<button type="button" role="tab" aria-selected="' + (t.id === tab) + '" class="qd-tab' + (t.id === tab ? ' on' : '') + '" data-act="dialog-tab" data-tab="' + t.id + '">' + t.label + ' (' + t.count + ')</button>'; }).join('') +
+        '</div>' +
+        '<div class="qd-grid">' + grid + '</div>' +
+      '</div>' +
+      (review ? '' : '<div class="qd-foot"><span class="qd-foot-note">답안과 체크 표시는 선택 즉시 자동 저장됩니다.</span><span class="qd-btns"><button type="button" class="qd-hub" data-act="hub">회차 목록</button><button type="button" class="qd-reset" data-act="reset-confirm">시험 초기화</button></span></div>') +
+    '</div>' +
+  '</div>';
+}
+function modalHTML(){
+  var m = S.modal;
+  if (!m) return '';
+  if (m.type === 'notice') {
+    return '<div class="modal-backdrop"><div class="modal" role="alertdialog" aria-modal="true">' +
+      '<div class="modal-head">' + esc(m.title) + '</div>' +
+      '<div class="modal-body">' + m.body + '</div>' +
+      '<div class="modal-foot"><button type="button" class="ok single" data-act="modal-ok">확인</button></div>' +
+    '</div></div>';
+  }
+  var title, body, okLabel = '확인', okCls = 'ok', cancelLabel = '취소';
+  if (m.type === 'submit') {
+    var u = countUnanswered(), c = countChecked();
+    title = '답안 제출';
+    body = '<p>답안을 제출하시겠습니까? 제출 후에는 답안을 수정할 수 없습니다.</p>' +
+      '<ul><li>안 푼 문제: <b>' + u + '문항</b></li><li>체크한 문제: <b>' + c + '문항</b></li></ul>';
+    okLabel = '답안 제출'; cancelLabel = '계속 풀기';
+  } else if (m.type === 'reset') {
+    title = '시험 초기화';
+    body = '<p>지금까지 선택한 답안과 체크 표시가 모두 지워지고 <b>첫 화면</b>으로 돌아갑니다. 초기화하시겠습니까?</p>';
+    okLabel = '초기화'; okCls = 'danger';
+  } else if (m.type === 'retry') {
+    title = '처음부터 다시 풀기';
+    body = '<p>지금까지의 답안이 모두 지워지고 <b>새 시험(' + META.time_minutes + '분)</b>이 바로 시작됩니다. 다시 풀겠습니까?</p>';
+    okLabel = '다시 풀기'; okCls = 'danger';
+  }
+  return '<div class="modal-backdrop"><div class="modal" role="alertdialog" aria-modal="true">' +
+    '<div class="modal-head">' + title + '</div>' +
+    '<div class="modal-body">' + body + '</div>' +
+    '<div class="modal-foot"><button type="button" data-act="modal-cancel">' + cancelLabel + '</button><button type="button" class="' + okCls + '" data-act="modal-ok">' + okLabel + '</button></div>' +
+  '</div></div>';
+}
+
+/* ---------- render ---------- */
+function renderOverlay(){
+  var ov = document.getElementById('overlay'); if (!ov) return;
+  var h = '';
+  if (S.omrOpen && !isWide()) h += '<div class="omr-backdrop" data-act="omr-close"></div>';
+  if (S.dialog) h += dialogHTML();
+  if (S.modal) h += modalHTML();
+  ov.innerHTML = h;
+}
+function applyMode(m){
+  MODE = (m === 'pc' || m === 'mobile') ? m : 'auto';
+  document.documentElement.setAttribute('data-mode', MODE);
+  LS.set(K.mode, MODE);
+  var note = document.getElementById('modeNote');
+  if (note) note.style.display = (MODE === 'pc' && window.innerWidth < 760) ? 'block' : 'none';
+}
+function openExam(id){
+  if (!BY_ID[id]) return;
+  loadExam(id);
+  var st = LS.get(K.status());
+  if (st === 'running') {
+    var end = Number(LS.get(K.end())) || 0;
+    if (end && Date.now() < end) {
+      S.screen = 'exam';
+      var q = parseInt(SS.get('cur_q_' + id) || '1', 10) || 1;
+      S.page = pageOf(clamp(q, 1, N));
+      startTimer();
+      renderApp();
+      return;
+    }
+    finishExam(true);
+    S.screen = 'result';
+    renderApp();
+    return;
+  }
+  if (st === 'submitted') { S.screen = 'result'; renderApp(); return; }
+  S.screen = 'start';
+  renderApp();
+}
+function goHub(){
+  stopTimer();
+  var st = E ? LS.get(K.status()) : null;
+  if (E && (st === 'running' || st === 'submitted')) clearExamData();
+  S.screen = 'hub'; S.dialog = null; S.modal = null; S.omrOpen = false;
+  E = null; QS = []; N = 0; BY_N = {};
+  renderApp();
+}
+function renderApp(){
+  var app = document.getElementById('app');
+  document.documentElement.style.setProperty('--fs', String(getFont() / 100));
+  var html = '';
+  if (S.screen === 'hub') html = viewHub();
+  else if (S.screen === 'start') html = viewStart();
+  else if (S.screen === 'exam') html = viewExam();
+  else if (S.screen === 'result') html = viewResult();
+  else if (S.screen === 'review') html = viewReview();
+  app.innerHTML = html + '<div id="overlay"></div>';
+  if (S.screen === 'review') scrollToNoteTarget();
+  var mn = document.getElementById('modeNote');
+  if (mn) mn.style.display = (MODE === 'pc' && window.innerWidth < 760) ? 'block' : 'none';
+  if (S.screen === 'exam') {
+    updateTimerUI();
+    var pane = document.getElementById('qPane'); if (pane) pane.scrollTop = 0;
+    scrollOmrToCurrent();
+    if (S.omrOpen) { var p = document.getElementById('omrPanel'); if (p) p.classList.add('open'); }
+  }
+  renderOverlay();
+}
+
+/* ---------- interactions ---------- */
+function goPage(p){
+  var total = totalPages();
+  p = clamp(p, 1, total);
+  if (p === S.page) return;
+  S.page = p;
+  var first = (p - 1) * cols() + 1;
+  SS.set('cur_q_' + (E ? E.id : 'x'), String(first));
+  var pane = document.getElementById('qPane');
+  if (pane) { pane.innerHTML = panesHTML(); pane.scrollTop = 0; }
+  var pi = document.getElementById('pageInfo'); if (pi) pi.textContent = S.page + '/' + total;
+  var prev = $('[data-act="prev"]'), next = $('[data-act="next"]');
+  if (prev) prev.disabled = (S.page <= 1);
+  if (next) next.disabled = (S.page >= total);
+  updateOmrCurrent();
+  scrollOmrToCurrent();
+}
+function jumpToQuestion(qn){
+  var p = pageOf(qn);
+  if (p !== S.page) goPage(p);
+  var pane = document.getElementById('qPane'); if (pane) pane.scrollTop = 0;
+}
+function pickOption(qn, opt){
+  if (S.screen !== 'exam') return;
+  setAns(qn, opt);
+  $$('.q-card[data-qn="' + qn + '"] .opt').forEach(function(b){
+    var on = Number(b.dataset.opt) === opt;
+    b.classList.toggle('selected', on);
+    if (b.hasAttribute('aria-checked')) b.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  $$('.omr-row[data-qn="' + qn + '"] .bub').forEach(function(b){
+    var on = Number(b.dataset.opt) === opt;
+    b.classList.toggle('sel', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  refreshCounts();
+}
+function toggleCheck(qn){
+  if (S.screen !== 'exam') return;
+  var now = !isChk(qn);
+  if (now) LS.set(K.chk(qn), '1'); else LS.del(K.chk(qn));
+  $$('.q-card[data-qn="' + qn + '"] .check-toggle').forEach(function(b){
+    b.classList.toggle('on', now); b.setAttribute('aria-pressed', now ? 'true' : 'false');
+  });
+  $$('.q-card[data-qn="' + qn + '"] .chk-mark').forEach(function(m){ m.classList.toggle('show', now); });
+  $$('.omr-row[data-qn="' + qn + '"] .omr-chk').forEach(function(m){ m.innerHTML = now ? IC.pinkCheck : ''; });
+  refreshCounts();
+}
+function setFont(v){
+  if (v !== 80 && v !== 100 && v !== 125) return;
+  LS.set(K.font, String(v));
+  document.documentElement.style.setProperty('--fs', String(v / 100));
+  $$('[data-act="font"]').forEach(function(b){
+    var on = Number(b.dataset.font) === v;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setLayout(v){
+  var first = (S.page - 1) * cols() + 1;
+  LS.set(K.layout, String(v === 2 ? 2 : 1));
+  lastCols = cols();
+  S.page = pageOf(first);
+  SS.set('cur_q_' + (E ? E.id : 'x'), String(first));
+  if (S.screen === 'exam') renderApp();
+}
+function openDialog(tab, isReview){
+  S.dialog = { tab: tab || 'all', review: !!isReview };
+  renderOverlay();
+}
+function closeDialog(){ S.dialog = null; renderOverlay(); }
+function openOmr(){
+  S.omrOpen = true;
+  var p = document.getElementById('omrPanel'); if (p) p.classList.add('open');
+  renderOverlay(); scrollOmrToCurrent();
+}
+function closeOmr(){
+  S.omrOpen = false;
+  var p = document.getElementById('omrPanel'); if (p) p.classList.remove('open');
+  renderOverlay();
+}
+function startReview(filter, qn){
+  if (!filter) filter = 'all';
+  if (!reviewList(filter).length && filter === 'wrong') {
+    if (reviewList('unanswered').length) filter = 'unanswered';
+    else filter = 'all';
+  }
+  S.screen = 'review';
+  S.reviewFilter = filter;
+  S.noteScrollQn = qn || null;
+  S.dialog = null; S.modal = null;
+  renderApp();
+}
+function scrollToNoteTarget(){
+  var qn = S.noteScrollQn;
+  S.noteScrollQn = null;
+  if (!qn) return;
+  var el = document.getElementById('note-q-' + qn);
+  if (!el) return;
+  el.scrollIntoView({ block: 'start' });
+  el.classList.add('is-target');
+  setTimeout(function(){ el.classList.remove('is-target'); }, 2200);
+}
+function moveReview(d){
+  var list = reviewList(S.reviewFilter);
+  if (!list.length) return;
+  var ni = clamp(S.reviewIdx + d, 0, list.length - 1);
+  if (ni === S.reviewIdx) return;
+  S.reviewIdx = ni;
+  renderApp();
+}
+function handleModalOk(){
+  var t = S.modal && S.modal.type;
+  if (t === 'notice') { S.modal = null; renderOverlay(); }
+  else if (t === 'submit') { S.modal = null; finishExam(false); renderApp(); }
+  else if (t === 'reset') { resetAll(false); }
+  else if (t === 'retry') { resetAll(true); }
+}
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  if (el.disabled) return;
+  var act = el.dataset.act;
+  if (act === 'start') { if (examStatusOf(E.id) === 'live' && LS.get(K.status()) === 'running') { S.screen = 'exam'; var qq = parseInt(SS.get('cur_q_' + E.id) || '1', 10) || 1; S.page = pageOf(clamp(qq, 1, N)); startTimer(); renderApp(); } else { startExam(); } return; }
+  if (act === 'open-exam') { openExam(el.dataset.exam); return; }
+  if (act === 'hub') { goHub(); return; }
+  if (act === 'mode') { applyMode(el.dataset.mode); renderApp(); return; }
+  if (act === 'font') { setFont(Number(el.dataset.font)); return; }
+  if (act === 'layout') { setLayout(Number(el.dataset.layout)); return; }
+  if (act === 'prev') { goPage(S.page - 1); return; }
+  if (act === 'next') { goPage(S.page + 1); return; }
+  if (act === 'jump') { if (S.dialog) closeDialog(); if (S.omrOpen && !isWide()) closeOmr(); jumpToQuestion(Number(el.dataset.qn)); return; }
+  if (act === 'pick') { pickOption(Number(el.dataset.qn), Number(el.dataset.opt)); return; }
+  if (act === 'bub') { pickOption(Number(el.dataset.qn), Number(el.dataset.opt)); if (!isWide()) closeOmr(); return; }
+  if (act === 'check') { toggleCheck(Number(el.dataset.qn)); return; }
+  if (act === 'dialog') { openDialog(el.dataset.tab, S.screen === 'review'); return; }
+  if (act === 'dialog-tab') { if (S.dialog) { S.dialog.tab = el.dataset.tab; renderOverlay(); } return; }
+  if (act === 'dialog-close') { closeDialog(); return; }
+  if (act === 'dialog-backdrop') { if (e.target === el) closeDialog(); return; }
+  if (act === 'qd-jump') {
+    var qn = Number(el.dataset.qn);
+    if (S.screen === 'review' && S.dialog) {
+      var tab = S.dialog.tab;
+      S.dialog = null;
+      S.reviewFilter = tab;
+      S.noteScrollQn = qn;
+      renderApp();
+    } else {
+      S.dialog = null; renderOverlay(); jumpToQuestion(qn);
+    }
+    return;
+  }
+  if (act === 'submit') { S.modal = { type: 'submit' }; renderOverlay(); return; }
+  if (act === 'reset-confirm') { S.modal = { type: 'reset' }; renderOverlay(); return; }
+  if (act === 'modal-cancel') { S.modal = null; renderOverlay(); return; }
+  if (act === 'modal-ok') { handleModalOk(); return; }
+  if (act === 'review') { startReview(el.dataset.filter); return; }
+  if (act === 'review-jump') { startReview(el.dataset.filter, Number(el.dataset.qn)); return; }
+  if (act === 'retry') { S.modal = { type: 'retry' }; renderOverlay(); return; }
+  if (act === 'rev-filter') { S.reviewFilter = el.dataset.filter; S.noteScrollQn = null; renderApp(); return; }
+  if (act === 'print') { window.print(); return; }
+  if (act === 'review-dialog') { openDialog('all', true); return; }
+  if (act === 'to-result') { S.screen = 'result'; S.dialog = null; S.modal = null; renderApp(); return; }
+  if (act === 'omr-open') { openOmr(); return; }
+  if (act === 'omr-close') { closeOmr(); return; }
+}, false);
+
+document.addEventListener('input', function(e){
+  var el = e.target;
+  if (!el || !el.dataset || !el.dataset.field) return;
+  var map = { seat: K.seat, no: K.no, name: K.name };
+  var k = map[el.dataset.field];
+  if (k) LS.set(k, el.value);
+}, false);
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') {
+    if (S.modal) { if (S.modal.type === 'notice') { S.modal = null; renderOverlay(); } }
+    else if (S.dialog) closeDialog();
+    else if (S.omrOpen) closeOmr();
+    return;
+  }
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (S.screen === 'exam' && !S.dialog && !S.modal && !S.omrOpen) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goPage(S.page + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goPage(S.page - 1); }
+  }
+}, false);
+
+window.addEventListener('resize', function(){
+  var c = cols();
+  if (lastCols !== null && c !== lastCols && S.screen === 'exam') {
+    var first = (S.page - 1) * lastCols + 1;
+    S.page = clamp(Math.ceil(first / c), 1, Math.ceil(N / c));
+    SS.set('cur_q_' + (E ? E.id : 'x'), String(first));
+    if (isWide()) S.omrOpen = false;
+    renderApp();
+  }
+  lastCols = c;
+}, false);
+
+/* ---------- init ---------- */
+(function init(){
+  document.documentElement.style.setProperty('--fs', String(getFont() / 100));
+  var params = new URLSearchParams(location.search);
+  applyMode(params.get('mode') || LS.get(K.mode) || 'auto');
+  var want = params.get('exam');
+  if (want && BY_ID[want]) { loadExam(want); }
+  lastCols = cols();
+  if (E) {
+    var st = LS.get(K.status());
+    if (st === 'running') {
+      var end = Number(LS.get(K.end())) || 0;
+      if (end && Date.now() < end) {
+        S.screen = 'exam';
+        var q = parseInt(SS.get('cur_q_' + E.id) || '1', 10) || 1;
+        S.page = pageOf(clamp(q, 1, N));
+        startTimer();
+      } else { finishExam(true); S.screen = 'result'; }
+    } else if (st === 'submitted') { S.screen = 'result'; }
+    else { S.screen = 'start'; }
+  } else {
+    S.screen = 'hub';
+  }
+  renderApp();
+})();
+})();
+</script>
+</body>
+</html>
