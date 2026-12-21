@@ -84,7 +84,7 @@ time { font-variant-numeric: tabular-nums; }
 .brand-text strong { font-size: 18px; letter-spacing: -.03em; color: var(--ink); }
 .brand-text small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
 
-.header-actions { display: flex; align-items: center; gap: 4px; }
+.header-actions { display: flex; align-items: center; gap: 6px; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-2);
@@ -551,6 +551,15 @@ time { font-variant-numeric: tabular-nums; }
 }
 .header-cta:hover { text-decoration: none; background: #ffedc7; }
 @media (max-width: 760px) { .header-cta span { display: none; } .header-cta { padding: 8px 10px; } }
+@media (max-width: 380px) {
+  .header-top { gap: 10px; }
+  .header-actions { gap: 4px; }
+  .header-actions .icon-btn { width: 36px; }
+  .header-cta { padding: 8px 8px; }
+  .brand { gap: 6px; }
+  .brand .logo-mark { flex: 0 0 auto; }
+  .brand-text strong { font-size: 15px; }
+}
 
 .btn--amber { background: var(--amber); color: #3b2600; }
 .btn--amber:hover { background: #e39312; }
@@ -1280,6 +1289,8 @@ body { background: #fff; }
 .site-header { border-bottom-color: var(--line); }
 .header-cta { background: var(--lemon-100); border-color: var(--lemon-200); color: var(--lemon-ink); }
 .header-cta:hover { background: #FFEFB0; }
+.header-cta--exam { background: #FDECEA; border-color: #F5B5AE; color: #C0261F; --cta-bg: #FDECEA; }
+.header-cta--exam:hover { background: #FCE0DB; --cta-bg: #FCE0DB; }
 .cat-link:hover { background: var(--green-50); color: var(--green-800); }
 .cat-link.is-active { background: var(--green-700); color: #fff; }
 .icon-btn:hover { background: var(--green-50); color: var(--green-800); }
