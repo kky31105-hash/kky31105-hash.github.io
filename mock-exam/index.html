@@ -674,6 +674,45 @@ html[data-mode="mobile"] .tbn-row2, .tbn-row2{background:#4A1515 !important;}
   .q-diff,.q-sec{font-size:10.5px;padding:1px 6px;margin-left:4px;}
   .pause-card{padding:20px 16px 18px;}
 }
+
+/* ── v2 모바일 하단 바 2줄 배치 ──────────────────────────────────────
+   일시정지(⏸) 버튼이 .bb-actions에 추가되면서 좁은 모바일 폭에서 한 줄 폭이
+   넘쳐 .bb-nav의 '다음▶'과 .bb-actions의 '문제 보기'가 겹치던 문제를 고친다.
+   <=640px: 윗줄 ◀이전 · 1/80 · 다음▶ / 아랫줄 문제 보기 · ⏸ 일시정지 · 답안 제출
+   템플릿의 html[data-mode="mobile"] !important 규칙보다 우선하도록 같은 선택자를 함께 둔다. */
+@media (max-width:640px){
+  .screen-exam .bottombar,
+  html[data-mode="mobile"] .screen-exam .bottombar{
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    row-gap:6px !important;
+    column-gap:0 !important;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+    min-height:0 !important;
+  }
+  .screen-exam .bb-nav,
+  html[data-mode="mobile"] .screen-exam .bb-nav{
+    flex:1 1 100% !important;
+    justify-content:center !important;
+    gap:10px !important;
+    min-width:0 !important;
+  }
+  .screen-exam .bb-actions,
+  html[data-mode="mobile"] .screen-exam .bb-actions{
+    flex:1 1 100% !important;
+    justify-content:center !important;
+    gap:8px !important;
+    min-width:0 !important;
+  }
+  .screen-exam .bb-nav .bb-white,
+  html[data-mode="mobile"] .screen-exam .bb-nav .bb-white{padding:0 12px !important;}
+  .screen-exam .bb-actions .bb-white,
+  html[data-mode="mobile"] .screen-exam .bb-actions .bb-white{padding:0 10px !important;}
+  .screen-exam .bb-actions .bb-end,
+  html[data-mode="mobile"] .screen-exam .bb-actions .bb-end{padding:0 12px !important;}
+  .screen-exam .bb-page,
+  html[data-mode="mobile"] .screen-exam .bb-page{min-width:44px !important;}
+}
 @media print{
   .note-sec a.ns-guide{display:none;}
 }
