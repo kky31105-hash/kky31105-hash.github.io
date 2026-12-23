@@ -106,6 +106,50 @@
     }).join("");
   }
 
+  /* 원문 A/B 연결표(두 열을 짝지어 고르는 표 형식 보기) */
+  function optText(q, i) {
+    if (q.table && q.table.rows && q.table.rows[i - 1]) return q.table.rows[i - 1][0] + ' · ' + q.table.rows[i - 1][1];
+    return q.options[i - 1];
+  }
+  function tableRowsHtml(q, answered, interactive) {
+    return (q.table.rows || []).map(function (row, i) {
+      var n = i + 1;
+      var cls = "quiz-opt quiz-opt--row";
+      var mark = "";
+      if (answered) {
+        if (n === q.answer) { cls += " is-correct"; mark = '<span class="quiz-opt__mark">정답 ✓</span>'; }
+        if (answered.choice === n && !answered.correct) { cls += " is-wrong"; mark = '<span class="quiz-opt__mark">오답 ✕</span>'; }
+      }
+      var inner = '<span class="quiz-opt__num">' + n + '</span>' +
+        '<span class="quiz-mt__cell">' + esc(row[0]) + '</span>' +
+        '<span class="quiz-mt__cell">' + esc(row[1]) + mark + '</span>';
+      if (!interactive) return '<li><div class="' + cls + '">' + inner + '</div></li>';
+      return '<li><button type="button" class="' + cls + '" data-choice="' + n + '"' + (answered ? ' disabled' : '') +
+        ' aria-label="' + esc(n + '번 ' + row[0] + ', ' + row[1]) + '">' + inner + '</button></li>';
+    }).join("");
+  }
+  function tableHtml(q, answered, interactive) {
+    return '<div class="quiz-table"' + (interactive ? ' id="q-options" role="group" aria-labelledby="q-text"' : '') + '>' +
+      '<div class="quiz-table__head" aria-hidden="true"><span></span><span>' + esc(q.table.head[0]) + '</span><span>' + esc(q.table.head[1]) + '</span></div>' +
+      '<ol class="quiz-options quiz-options--table">' + tableRowsHtml(q, answered, interactive) + '</ol>' +
+    '</div>';
+  }
+  function optionsHtml(q, answered) {
+    if (q.table) return tableHtml(q, answered, true);
+    return '<ol class="quiz-options" id="q-options" role="group" aria-labelledby="q-text">' +
+      q.options.map(function (opt, i) {
+        var cls = "quiz-opt";
+        var mark = "";
+        if (answered) {
+          if ((i + 1) === q.answer) { cls += " is-correct"; mark = '<span class="quiz-opt__mark">정답 ✓</span>'; }
+          if ((i + 1) === answered.choice && !answered.correct) { cls += " is-wrong"; mark = '<span class="quiz-opt__mark">오답 ✕</span>'; }
+        }
+        return '<li><button type="button" class="' + cls + '" data-choice="' + (i + 1) + '"' + (answered ? " disabled" : "") + '>' +
+          '<span class="quiz-opt__num">' + (i + 1) + '</span><span>' + esc(opt) + '</span>' + mark + '</button></li>';
+      }).join("") +
+    '</ol>';
+  }
+
   function registry() {
     var reg = QuizStore.loadAll();
     var totalEls = document.querySelectorAll("[data-quiz-best]");
@@ -186,18 +230,7 @@
         '</div>' +
         '<p class="quiz-q" id="q-text">' + esc(q.question) + '</p>' +
         boxHtml(q) + figureHtml(q) +
-        '<ol class="quiz-options" id="q-options" role="group" aria-labelledby="q-text">' +
-          q.options.map(function (opt, i) {
-            var cls = "quiz-opt";
-            var mark = "";
-            if (answered) {
-              if ((i + 1) === q.answer) { cls += " is-correct"; mark = '<span class="quiz-opt__mark">정답 ✓</span>'; }
-              if ((i + 1) === answered.choice && !answered.correct) { cls += " is-wrong"; mark = '<span class="quiz-opt__mark">오답 ✕</span>'; }
-            }
-            return '<li><button type="button" class="' + cls + '" data-choice="' + (i + 1) + '"' + (answered ? " disabled" : "") + '>' +
-              '<span class="quiz-opt__num">' + (i + 1) + '</span><span>' + esc(opt) + '</span>' + mark + '</button></li>';
-          }).join("") +
-        '</ol>' +
+        optionsHtml(q, answered) +
         '<div id="q-feedback">' + feedbackHtml(q, answered) + '</div>' +
         '<p class="quiz-hint">' + (answered ? '화면을 탭하면 바로 다음 문항으로 넘어갑니다' : '보기를 클릭(탭)하면 바로 채점됩니다 · 키보드 <kbd>1</kbd>~<kbd>' + q.options.length + '</kbd> 선택') + '</p>' +
       '</div>' +
@@ -214,7 +247,7 @@
     if (answered.correct) {
       return '<div class="quiz-feedback quiz-feedback--correct"><strong>정답입니다 ✓</strong>' + esc(q.explanation || "") + '</div>';
     }
-    return '<div class="quiz-feedback quiz-feedback--wrong"><strong>오답입니다 ✕ 정답은 ' + q.answer + '번</strong>' + esc(q.explanation || "") + '</div>';
+    return '<div class="quiz-feedback quiz-feedback--wrong"><strong>오답입니다 ✕ 정답은 ' + q.answer + '번' + (q.table ? ' (' + esc(optText(q, q.answer)) + ')' : '') + '</strong>' + esc(q.explanation || "") + '</div>';
   }
 
   function bindCard() {
@@ -308,14 +341,15 @@
 
     var reviewItems = answers.map(function (a, i) {
       var q = questionsRun[i];
-      var correctText = q.options[q.answer - 1];
-      var myText = a && a.choice ? q.options[a.choice - 1] : "(미응답)";
+      var correctText = optText(q, q.answer);
+      var myText = a && a.choice ? optText(q, a.choice) : "(미응답)";
       var ok = a && a.correct;
       var anchor = (q.anchor || "#sec1").replace("#", "");
       var guideHref = guideRoot + section.guide_url + "#" + anchor;
       return '<li class="' + (ok ? "is-right" : "is-wrong") + '">' +
         '<q>' + esc(q.question) + '</q>' +
         boxHtml(q) + figureHtml(q) +
+        (q.table ? tableHtml(q, { choice: a && a.choice ? a.choice : 0, correct: !!ok }, false) : "") +
         '<div class="rv-ans">정답 <b>' + q.answer + '. ' + esc(correctText) + '</b>' + (ok ? '' : ' · 내 답 ' + esc(myText)) + '</div>' +
         '<div class="rv-ans">' + esc(q.explanation || "") + '</div>' +
         (ok ? '' : '<a class="rv-link" href="' + guideHref + '">틀린 개념 다시 보기 → ' + esc(section.title) + '</a>') +

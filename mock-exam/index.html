@@ -296,6 +296,10 @@ button:focus-visible, input:focus-visible{outline:3px solid #2f8cff;outline-offs
 .note-stem{margin:0 0 10px;font-size:15px;line-height:1.55;font-weight:600;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
 .note-fig{margin:0 0 10px;text-align:center;}
 .note-fig img{display:inline-block;max-width:100%;max-height:170px;width:auto;height:auto;border:1px solid #d6dbe4;border-radius:6px;}
+.note-card .q-box{margin:.2em 0 10px;}
+.note-card .match-table{margin:0 0 10px;font-size:13.5px;}
+.note-card .mt-head{padding:0 .4em .25em;font-size:.9em;}
+.note-card .mt-row{min-height:0;padding:.22em .4em;gap:.5em;}
 .note-answers{display:flex;flex-direction:column;gap:5px;margin:0 0 10px;}
 .note-choice{display:flex;align-items:flex-start;gap:7px;padding:5px 8px;border-radius:6px;font-size:13.5px;line-height:1.5;}
 .note-choice.bad{background:#FDEEEE;box-shadow:inset 0 0 0 1px #E08585;}
@@ -1332,6 +1336,7 @@ function viewResult(){
 function areaLabel(q){ return q.area || (q.sub === '필기' ? '필기' : '실기'); }
 function optText(q, o){
   var t = (q.options && q.options[o - 1]) || '';
+  if (q.table && q.table.rows && q.table.rows[o - 1]) return q.table.rows[o - 1][0] + ' · ' + q.table.rows[o - 1][1];
   return t ? t : ('그림 보기 ' + o + '번');
 }
 function noteFigSrc(f){ return (typeof IMG !== 'undefined' && IMG[f]) ? IMG[f] : ('img/' + f); }
@@ -1350,8 +1355,10 @@ function noteCardHTML(q, ans){
   '</div>';
   var stem = '<p class="note-stem"><span class="q-no">' + q.n + '.</span> ' + esc(q.stem) + '</p>';
   var fig = (q.fig && q.fig.svg) ? '<figure class="note-fig note-fig-svg"><div class="fig-svg" role="img" aria-label="' + esc(q.fig.alt) + '">' + q.fig.svg + '</div><figcaption>' + esc(q.fig.caption || q.fig.alt) + '</figcaption></figure>' : '';
+  var box = boxHTML(q);
+  var mtable = q.table ? matchTableHTML(q, 'review', ans) : '';
   if (correct) {
-    return '<article class="note-card ok" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + fig +
+    return '<article class="note-card ok" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + box + fig + mtable +
       '<div class="note-answers"><div class="note-choice ok"><span class="nc-label">정답 · 내 답안</span><span class="nc-num">' + q.answer + '</span><span class="nc-text">' + esc(optText(q, q.answer)) + '</span></div></div>' +
     '</article>';
   }
@@ -1366,7 +1373,7 @@ function noteCardHTML(q, ans){
       (q.tip ? '<p class="ne-tip"><b>실무 팁</b>' + esc(q.tip) + '</p>' : '') +
     '</div>';
   }
-  return '<article class="note-card wrong" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + fig +
+  return '<article class="note-card wrong" id="note-q-' + q.n + '" data-qn="' + q.n + '">' + head + stem + box + fig + mtable +
     '<div class="note-answers">' + meRow + okRow + '</div>' + ex +
   '</article>';
 }
